@@ -1,0 +1,55 @@
+name: probe
+# Temporary: prints what the GitHub runner provides for an Android build and what the nodejs-mobile Android binaries contain.
+on:
+  push:
+    branches: [android-apk]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Runner and Android toolchain
+        run: |
+          set +e
+          uname -a; head -3 /etc/os-release
+          java -version 2>&1 | head -2; echo "JAVA_HOME=$JAVA_HOME"; ls /usr/lib/jvm
+          echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT ANDROID_NDK_HOME=$ANDROID_NDK_HOME ANDROID_NDK_ROOT=$ANDROID_NDK_ROOT"
+          for d in platforms build-tools ndk cmake cmdline-tools; do echo "-- $d:"; ls "$ANDROID_HOME/$d" 2>&1 | tr '\n' ' '; echo; done
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
+          gradle --version 2>&1 | sed -n 1,6p
+          node -v; npm -v; python3 --version; cmake --version | head -1
+          nproc; free -m | sed -n 2p; df -h / | tail -1
+          ls /dev/kvm 2>&1
+      - name: nodejs-mobile releases and the Android binaries of the newest Node 18 build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/nodejs-mobile/nodejs-mobile/releases?per_page=40" -o rel.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open('rel.json'))
+          for x in r:
+              print(x['tag_name'], x['published_at'][:10], 'prerelease' if x['prerelease'] else '', [(a['name'], round(a['size'] / 1e6, 1)) for a in x['assets']])
+          PY
+          python3 - > pick.txt <<'PY'
+          import json
+          r = json.load(open('rel.json'))
+          c = sorted([x for x in r if x['tag_name'].startswith('v18.')], key=lambda x: x['published_at'], reverse=True)
+          x = c[0]
+          a = [a for a in x['assets'] if 'android' in a['name'].lower()]
+          print(x['tag_name'])
+          print(a[0]['browser_download_url'] if a else '')
+          PY
+          TAG=$(sed -n 1p pick.txt); URL=$(sed -n 2p pick.txt); echo "picked $TAG $URL"
+          curl -fsSL -o nm.zip "$URL" && unzip -q nm.zip -d nm && find nm -maxdepth 3 | sort | head -40
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            f=$(find nm -path "*$abi*" -name libnode.so | head -1)
+            echo "== $abi: $f"; ls -l "$f"
+            readelf -d "$f" | grep -E "NEEDED|SONAME"
+            echo -n "LOAD alignments: "; readelf -lW "$f" | grep -E "^ +LOAD" | awk '{print $NF}' | sort -u | tr '\n' ' '; echo
+            nm -D --defined-only "$f" | grep -E "_ZN4node5Start" 
+          done
+          grep -rn "Start(int argc" nm/include/node/node.h | head -3
