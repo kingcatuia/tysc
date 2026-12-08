@@ -1,0 +1,28 @@
+# dependencies (the Bridge release zip bundles "ws"; a clone runs "npm ci" in bridge/)
+node_modules/
+
+# per-user Bridge settings, backups and logs - they contain channel names and, with --lan, an access token
+tysc-bridge.config.json
+tysc-bridge.config.json.bad
+*.log
+
+# the Minecraft add-on is not distributed through this repository
+*.mcaddon
+*.mcpack
+dist/
+
+# editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Android project (build output, local settings and signing keys never go into the repository)
+.gradle/
+build/
+.cxx/
+local.properties
+captures/
+*.jks
+*.keystore
+*.p12

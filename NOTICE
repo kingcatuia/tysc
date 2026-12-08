@@ -1,0 +1,69 @@
+Take Your Stream Chat: Bedrock Edition
+Take Your Stream Chat Bridge
+Copyright (c) 2026 King Cat Uia
+
+Original Mod Author: ijustseen
+Bedrock Port Developer: King Cat Uia
+
+----------------------------------------------------------------------------------------------------
+1. What this project is
+----------------------------------------------------------------------------------------------------
+An unofficial, community port of the Java mod "Take Your Stream Chat" (NeoForge; version 2.1.1 was
+studied) to Minecraft Bedrock Edition - a Behavior Pack + Resource Pack that use the Script API -
+together with a separate Node.js application, "Take Your Stream Chat Bridge", that reads live stream
+chat and relays it to the game.
+
+It is not affiliated with, endorsed by or sponsored by the original author, Mojang, Microsoft,
+Twitch, YouTube (Google), Kick or TikTok (ByteDance).
+
+----------------------------------------------------------------------------------------------------
+2. The original work and its licence
+----------------------------------------------------------------------------------------------------
+  CurseForge: https://www.curseforge.com/minecraft/mc-mods/take-your-stream-chat
+  Modrinth:   https://modrinth.com/mod/take-your-stream-chat/
+  GitHub:     https://github.com/ijustseen/take-your-minestream
+
+The metadata of the 2.1.1 build (neoforge.mods.toml) declares the licence "MIT", while the LICENSE
+file in the original GitHub repository is "CC0 1.0 Universal". The two statements differ; both are
+permissive. The text of the repository's LICENSE file is kept, unchanged, in
+LICENSE-ORIGINAL-UPSTREAM.txt. This port is released under the MIT licence (see LICENSE). The
+original author is credited here, in README.md, in README_VI.md, in the Bridge console and
+dashboard, and in the add-on's "About / Credits" screen.
+
+----------------------------------------------------------------------------------------------------
+3. What comes from the original and what is new
+----------------------------------------------------------------------------------------------------
+* The feature set and the behaviour (supported platforms, the order in which a chat message is
+  filtered and shown, the meaning of the filters) follow the original mod.
+* The default keyword list of the optional "automod" filter is derived from the original mod's
+  banned_words.json (credit: ijustseen).
+* Everything else is a new implementation in JavaScript for a different platform. No Java code,
+  texture, sound, model or translation of the original mod was copied. All images and the sound of
+  the add-on were generated for this project with the author's own script. No official logo of
+  any platform is used.
+
+----------------------------------------------------------------------------------------------------
+4. Third-party software and services
+----------------------------------------------------------------------------------------------------
+* "ws" (WebSocket library for Node.js), MIT licence, copyright the ws contributors. It is bundled
+  in the Bridge download (node_modules/ws, together with its own LICENSE file).
+* Node.js is NOT bundled. Install it from https://nodejs.org.
+* The Bridge talks to: Twitch chat (public IRC, anonymous and read-only), YouTube (youtube.com),
+  Kick (kick.com and its Pusher WebSocket), TikTok (tiktok.com and its WebCast WebSocket), the 7TV
+  public emote API (7tv.io) and the public image servers of those platforms. The YouTube, Kick and
+  TikTok endpoints are unofficial and undocumented: they can change or stop working at any time,
+  and their terms of service apply. Everybody who runs the Bridge is responsible for following the
+  terms of the services they connect to.
+
+----------------------------------------------------------------------------------------------------
+5. Trademarks
+----------------------------------------------------------------------------------------------------
+Minecraft is a trademark of Mojang AB / Microsoft. Twitch, YouTube, Kick and TikTok are trademarks
+of their respective owners. These names are used only to describe what the software works with.
+
+----------------------------------------------------------------------------------------------------
+6. Status
+----------------------------------------------------------------------------------------------------
+This software has not been tested in real Minecraft or against the live platforms. It was checked
+with static tools and with automated tests that use simulated game and platform servers. See
+README.md ("Verification and honest status").
