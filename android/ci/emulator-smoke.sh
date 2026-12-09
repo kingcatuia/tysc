@@ -62,7 +62,7 @@ diag() {
   log "--- texts on the main screen"
   for id in statusText statusDetail statusError; do log "$id: $(ui text $id 2>/dev/null | tr -d '\r')"; done
   log "--- logcat (TYSC, libnode, linker, crashes; last 80 lines)"
-  adb logcat -d 2>/dev/null | grep -E "TYSC|tysc|libnode|AndroidRuntime|FATAL|linker|dlopen|UnsatisfiedLink|DEBUG" | tail -n 80 | tee -a "$RESULTS"
+  adb logcat -d 2>/dev/null | grep -E "TYSC|tysc|nodejs|libnode|AndroidRuntime|FATAL|linker|dlopen|UnsatisfiedLink|DEBUG" | tail -n 80 | tee -a "$RESULTS"
   log "---- end of diagnostics"
 }
 # waits up to $1 seconds for the Dashboard; returns 0 = answers, 1 = no answer in time, 2 = the app wrote an error status
@@ -81,7 +81,7 @@ finish() {
   if [ "$FAILS" -gt 0 ] && [ "$DIAG_DONE" -eq 0 ]; then diag "final state"; fi
   step "logcat"
   adb logcat -d > "$OUT/logcat-full.txt" 2>/dev/null
-  grep -E "TYSC|libnode|AndroidRuntime|FATAL" "$OUT/logcat-full.txt" > "$OUT/logcat-tysc.txt" 2>/dev/null || true
+  grep -E "TYSC|nodejs|libnode|AndroidRuntime|FATAL" "$OUT/logcat-full.txt" > "$OUT/logcat-tysc.txt" 2>/dev/null || true
   if grep -A8 "FATAL EXCEPTION" "$OUT/logcat-full.txt" 2>/dev/null | grep -q "$PKG"; then
     fail "logcat: a FATAL EXCEPTION of the app was logged (see logcat-full.txt)"
   else

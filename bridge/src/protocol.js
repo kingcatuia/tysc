@@ -4,6 +4,8 @@
 //   Bridge -> add-on : one Bedrock command line  `scriptevent tysc:<kind> <one-line JSON>`
 //   add-on -> Bridge : scoreboard participants   `TYSC1.<base64url(JSON)>.<n>`   (see extractControlTokens)
 
+import { uclass } from './unicode.js';
+
 export const PROTOCOL_VERSION = 1;
 export const PLATFORMS = ['twitch', 'youtube', 'kick', 'tiktok'];
 export const PLATFORM_CODE = { twitch: 'tw', youtube: 'yt', kick: 'kk', tiktok: 'tt' };
@@ -35,7 +37,7 @@ const STRIP_RANGES = [
 ];
 /** "@" is sent as a JSON escape so that a selector can never be expanded inside the command line. */
 const AT_ESCAPED = '\\' + 'u' + '0040';
-const MARK_RE = /^\p{M}$/u;
+const MARK_RE = new RegExp(`^[${uclass(['M'])}]$`, 'u'); // = /^\p{M}$/u, also on a Node.js without ICU (the Android app)
 
 /** @param {number} cp */
 function isStripped(cp) {

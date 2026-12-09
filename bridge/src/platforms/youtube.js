@@ -9,6 +9,7 @@
 //   -> POST /youtubei/v1/live_chat/get_live_chat every 2-8 s. The first answer is the backlog and is consumed silently.
 import { HttpClient } from '../http.js';
 import { ChatError, classifyError, PlatformClient } from './base.js';
+import { uclass } from '../unicode.js';
 
 export const INNERTUBE_CLIENT_VERSION = '2.20250201.00.00';
 export const CONSENT_COOKIES = { CONSENT: 'YES+cb.20240101-17-p0.en+FX+678', SOCS: 'CAI' };
@@ -24,7 +25,9 @@ const ID11 = '[A-Za-z0-9_-]{11}';
 const BARE_VIDEO_ID = new RegExp(`^${ID11}$`);
 const VIDEO_URL = new RegExp(`(?:youtube\\.com/watch\\?.*?v=|youtu\\.be/|youtube\\.com/live/)(${ID11})`, 'i');
 const CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
-const HANDLE = /^[\p{L}\p{N}_.\-·]{1,60}$/u;
+// = /^[\p{L}\p{N}_.\-·]{1,60}$/u and /^[\p{L}\p{N}_.\-%]{1,80}$/u, also on a Node.js without ICU (the Android app)
+const HANDLE = new RegExp(`^[${uclass(['L', 'N'])}_.\\-·]{1,60}$`, 'u');
+const LEGACY_NAME = new RegExp(`^[${uclass(['L', 'N'])}_.\\-%]{1,80}$`, 'u');
 const TRUE_FLAG = /"(?:isLiveNow|isLiveContent|isLive|isLiveBroadcast)"\s*:\s*true/;
 const FALSE_FLAG = /"(?:isLiveNow|isLiveContent|isLive|isLiveBroadcast)"\s*:\s*false/;
 const UPCOMING = /"isUpcoming"\s*:\s*true/;
@@ -59,7 +62,7 @@ export function parseYouTubeSource(raw) {
   const rest = input.replace(/^(?:https?:\/\/)?(?:www\.|m\.)?youtube\.com\//i, '').split(/[?#]/)[0];
   const seg = rest.split('/').filter(Boolean);
   if (seg[0] === 'channel' && CHANNEL_ID.test(seg[1] ?? '')) return { kind: 'path', path: `/channel/${seg[1]}`, label: seg[1] };
-  if ((seg[0] === 'c' || seg[0] === 'user') && seg[1] && /^[\p{L}\p{N}_.\-%]{1,80}$/u.test(seg[1])) {
+  if ((seg[0] === 'c' || seg[0] === 'user') && seg[1] && LEGACY_NAME.test(seg[1])) {
     return { kind: 'path', path: `/${seg[0]}/${seg[1]}`, label: seg[1] };
   }
   let handle = seg[0] ?? '';

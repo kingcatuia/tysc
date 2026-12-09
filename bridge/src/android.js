@@ -111,7 +111,7 @@ export async function runAndroid(o = {}) {
     append(line);
   };
 
-  const info = { version: readVersion(), pid: process.pid, node: process.version, arch: process.arch, platform: process.platform, startedAt: Date.now() };
+  const info = { version: readVersion(), pid: process.pid, node: process.version, arch: process.arch, platform: process.platform, icu: process.versions.icu ?? 'none', startedAt: Date.now() };
   /** @param {string} state @param {Record<string, unknown>} [extra] */
   const status = (state, extra = {}) => {
     try {
@@ -134,7 +134,7 @@ export async function runAndroid(o = {}) {
   };
 
   status('starting');
-  append(`---- ${new Date().toISOString()} Android launcher: Node ${process.version} ${process.arch} (${process.platform}) ----`);
+  append(`---- ${new Date().toISOString()} Android launcher: Node ${process.version} ${process.arch} (${process.platform}), ICU ${process.versions.icu ?? 'none'} ----`);
 
   const parsed = parseCliArgs(argv);
   if (!parsed.ok) return fail('bad_args', { message: `${parsed.key} ${parsed.args.join(' ')}` });

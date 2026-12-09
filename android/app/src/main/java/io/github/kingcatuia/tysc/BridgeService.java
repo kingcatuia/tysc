@@ -17,6 +17,10 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.Process;
 import android.system.Os;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -105,6 +109,7 @@ public class BridgeService extends Service {
     private void begin(boolean automatic) {
         beganAt = System.currentTimeMillis();
         if (automatic) {
+            saveLastCrashLog();
             if (!allowAutomaticRestart()) {
                 fail("crash_loop", "");
                 return;
@@ -197,6 +202,34 @@ public class BridgeService extends Service {
             a.add(token);
         }
         return a.toArray(new String[0]);
+    }
+
+    /**
+     * Node.js ends the whole process by itself (exit) after an error it cannot handle, for example a syntax error while it loads the Bridge,
+     * so the app only learns about it from Android's automatic restart. Node.js's message is still in Android's log (readable by the app
+     * for its own processes): keep the last lines in the console log, which the main screen can show.
+     */
+    private void saveLastCrashLog() {
+        try {
+            java.lang.Process p = new ProcessBuilder("logcat", "-d", "-t", "400", "-s", "nodejs:V", "TYSC-Node:V").redirectErrorStream(true).start();
+            ArrayDeque<String> tail = new ArrayDeque<>();
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = r.readLine()) != null) {
+                    tail.addLast(line.length() > 600 ? line.substring(0, 600) : line);
+                    if (tail.size() > 40) tail.removeFirst();
+                }
+            }
+            p.destroy();
+            if (tail.isEmpty()) return;
+            StringBuilder sb = new StringBuilder(Store.readTail(store.console(), 100 * 1024));
+            if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
+            sb.append("---- the Bridge process ended; last Node.js output from the Android log ----\n");
+            for (String l : tail) sb.append(l).append('\n');
+            Store.writeText(store.console(), sb.toString());
+        } catch (Throwable ignored) {
+            // diagnostics only
+        }
     }
 
     /** Android restarts a killed service by itself; stop doing so when it keeps dying (3 automatic starts within 2 minutes). */

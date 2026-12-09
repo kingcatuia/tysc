@@ -49,6 +49,11 @@ jobs:
       - name: Run the Bridge tests
         working-directory: bridge
         run: node --test test/*.test.js test/platforms/*.test.js
+      - name: Run the Bridge tests again with the Unicode tables forced (the code path of the Android app, whose Node.js has no ICU)
+        working-directory: bridge
+        env:
+          TYSC_NO_UNICODE_PROPERTIES: '1'
+        run: node --test test/*.test.js test/platforms/*.test.js
 
   build:
     name: Build APK (${{ matrix.flavor }})
