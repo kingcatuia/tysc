@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (default). Vietnamese: values-vi/strings.xml - both files must keep the same keys (checked by tools/validate.mjs). -->
+<resources>
+    <string name="app_name" translatable="false">Take Your Stream Chat Bridge</string>
+    <string name="tagline">Relays live stream chat into Minecraft Bedrock</string>
+    <string name="btn_settings">Settings</string>
+
+    <string name="status_stopped">Stopped</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_running">Running</string>
+    <string name="status_stopping">Stopping…</string>
+    <string name="status_error">Could not start</string>
+    <string name="btn_start">Start Bridge</string>
+    <string name="btn_stop">Stop Bridge</string>
+    <string name="btn_stopping">Stopping…</string>
+
+    <string name="detail_stopped">The Bridge is not running. Press “Start Bridge”.</string>
+    <string name="detail_starting">Preparing the embedded Node.js…</string>
+    <string name="detail_running">WebSocket port %1$d · Dashboard port %2$d</string>
+    <string name="detail_lan_on">Dashboard open to the local network (token required)</string>
+    <string name="detail_mc_waiting">Minecraft: waiting for /connect</string>
+    <string name="detail_mc_connected">Minecraft: connected (%1$d)</string>
+
+    <string name="err_port_in_use">Port %1$d (%2$s) is already in use. Change it in Settings or close the app that uses it.</string>
+    <string name="err_listen_failed">Cannot open port %1$d (%2$s): %3$s</string>
+    <string name="err_bad_args">Invalid launch options: %1$s</string>
+    <string name="err_native">The embedded Node.js could not be loaded on this device (%1$s). Use the Termux method of the guide instead.</string>
+    <string name="err_crash_loop">The Bridge keeps stopping unexpectedly, so it was not restarted again. See the console log below.</string>
+    <string name="err_timeout">The Bridge did not start within a minute. See the console log below.</string>
+    <string name="err_prepare">The Bridge files could not be prepared: %1$s</string>
+    <string name="err_node_exited">The embedded Node.js ended unexpectedly (%1$s). See the console log below.</string>
+    <string name="which_ws">WebSocket</string>
+    <string name="which_web">Dashboard</string>
+
+    <string name="connect_title">Connect Minecraft</string>
+    <string name="connect_intro">Start the Bridge, open your world (cheats on) and type one of these commands in the Minecraft chat.</string>
+    <string name="connect_same">Minecraft on this phone:</string>
+    <string name="connect_other">Minecraft on another device in the same Wi-Fi:</string>
+    <string name="connect_no_lan">No Wi-Fi / LAN address found. Connect to a network (or turn on the hotspot) first.</string>
+    <string name="btn_copy_local">Copy</string>
+    <string name="btn_copy_lan">Copy LAN command</string>
+    <string name="copied">Copied</string>
+
+    <string name="platforms_title">Chat platforms</string>
+    <string name="platforms_hint">Turn platforms on, set the channel names and connect each platform in the Dashboard.</string>
+    <string name="platforms_stopped">Start the Bridge to see the platforms.</string>
+    <string name="platform_line">%1$s: %2$s</string>
+    <string name="platform_channel"> · %1$s</string>
+    <string name="pf_state_idle">not connected</string>
+    <string name="pf_state_connecting">connecting…</string>
+    <string name="pf_state_connected">connected</string>
+    <string name="pf_state_offline">offline</string>
+    <string name="pf_state_error">error</string>
+    <string name="pf_state_disabled">off</string>
+    <string name="btn_connect_all">Connect all</string>
+    <string name="btn_disconnect_all">Disconnect all</string>
+    <string name="btn_dashboard">Open Dashboard</string>
+    <string name="btn_dashboard_browser">Open in browser</string>
+
+    <string name="bg_title">Keep running in the background</string>
+    <string name="bg_text">The Bridge runs as a foreground service with a notification. If your phone stops it when the screen is off, allow unrestricted battery use for this app.</string>
+    <string name="btn_battery">Battery settings</string>
+
+    <string name="console_title">Console log</string>
+    <string name="btn_console_show">Show</string>
+    <string name="btn_console_hide">Hide</string>
+    <string name="console_empty">(empty)</string>
+
+    <string name="version_fmt">Version %1$s</string>
+    <string name="runtime_fmt">Embedded Node.js %1$s (%2$s)</string>
+    <string name="credits_original">Original Mod Author: ijustseen</string>
+    <string name="credits_port">Bedrock Port Developer: King Cat Uia</string>
+    <string name="license_note">MIT license. The original mod and its credits are listed in the NOTICE file of the project.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="set_language">Language</string>
+    <string name="lang_vi" translatable="false">Tiếng Việt</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="set_server">Servers</string>
+    <string name="set_ws_port">WebSocket port (Minecraft /connect)</string>
+    <string name="set_web_port">Dashboard port</string>
+    <string name="set_lan">Allow other devices to open the Dashboard (LAN)</string>
+    <string name="set_lan_hint">Needs an access token. Minecraft can always reach the WebSocket port over the local network.</string>
+    <string name="set_token">Access token (optional)</string>
+    <string name="set_token_hint">4–64 characters: letters, digits and . _ ~ -</string>
+    <string name="btn_generate">Generate</string>
+    <string name="set_background">Background</string>
+    <string name="set_keep_awake">Keep the CPU and Wi-Fi awake while the Bridge runs</string>
+    <string name="set_keep_awake_hint">Uses more battery but keeps the chat flowing with the screen off.</string>
+    <string name="config_title">Configuration file</string>
+    <string name="config_hint">Channels and platform options are saved here automatically. Export it to keep a backup.</string>
+    <string name="btn_export">Export…</string>
+    <string name="btn_import">Import…</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_save">Save</string>
+    <string name="saved">Saved.</string>
+    <string name="saved_restart">Saved. Restart the Bridge to apply.</string>
+    <string name="err_port_range">Ports must be between 1024 and 65535.</string>
+    <string name="err_ports_equal">The two ports must be different.</string>
+    <string name="err_token">Invalid token.</string>
+    <string name="token_generated">LAN access needs a token: a random one was generated.</string>
+    <string name="config_stop_first">Stop the Bridge first.</string>
+    <string name="config_none">There is no configuration file yet. Start the Bridge once.</string>
+    <string name="export_ok">Exported.</string>
+    <string name="export_failed">Export failed: %1$s</string>
+    <string name="import_ok">Imported. Start the Bridge to use it.</string>
+    <string name="import_bad">This file is not a valid configuration (a JSON object).</string>
+    <string name="import_failed">Import failed: %1$s</string>
+    <string name="reset_confirm">Delete the saved configuration (channels and platform options)?</string>
+    <string name="reset_ok">Configuration deleted.</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+
+    <string name="dashboard_title">Dashboard</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_reload">Reload</string>
+    <string name="btn_browser">Browser</string>
+    <string name="dash_unreachable">The Dashboard cannot be opened. Start the Bridge first.</string>
+    <string name="err_no_browser">No browser found.</string>
+
+    <string name="channel_name">Bridge status</string>
+    <string name="channel_desc">Shown while the Bridge is running</string>
+    <string name="notif_starting">Starting…</string>
+    <string name="notif_running">Running · WebSocket %1$d · Dashboard %2$d</string>
+    <string name="notif_stopping">Stopping…</string>
+    <string name="notif_stop">Stop</string>
+</resources>

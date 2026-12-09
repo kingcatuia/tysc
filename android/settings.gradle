@@ -1,0 +1,18 @@
+// Take Your Stream Chat Bridge - Android app (Java + embedded Node.js). See android/README.md.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'TakeYourStreamChatBridge'
+include ':app'

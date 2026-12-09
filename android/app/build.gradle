@@ -1,0 +1,126 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Phones: arm64-v8a (primary) and armeabi-v7a. The emulator test of the CI uses -Ptysc.abis=x86_64.
+def abiList = (findProperty('tysc.abis') ?: 'arm64-v8a,armeabi-v7a').toString().split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+def bridgeDir = file("${rootDir}/../bridge")
+
+android {
+    namespace = 'io.github.kingcatuia.tysc'
+    compileSdk = 35
+    ndkVersion = '27.3.13750724'
+
+    defaultConfig {
+        applicationId = 'io.github.kingcatuia.tysc'
+        minSdk = 24
+        targetSdk = 34
+        versionCode = (findProperty('tysc.versionCode') ?: '1').toString().toInteger()
+        versionName = (findProperty('tysc.versionName') ?: '1.0.0').toString()
+        ndk {
+            abiFilters.addAll(abiList)
+        }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file('src/main/cpp/CMakeLists.txt')
+            version = '3.31.5'
+        }
+    }
+
+    signingConfigs {
+        release {
+            def keystorePath = System.getenv('TYSC_KEYSTORE')
+            if (keystorePath) {
+                // a private key supplied by the build environment
+                storeFile = file(keystorePath)
+                storePassword = System.getenv('TYSC_KEYSTORE_PASSWORD')
+                keyAlias = System.getenv('TYSC_KEY_ALIAS')
+                keyPassword = System.getenv('TYSC_KEY_PASSWORD')
+            } else {
+                // public development key committed to the repository (android/README.md): keeps updates installable, NOT a secret
+                storeFile = file("${rootDir}/dev-signing.keystore")
+                storePassword = 'tysc-dev-key'
+                keyAlias = 'tysc'
+                keyPassword = 'tysc-dev-key'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    packaging {
+        jniLibs {
+            // compressed in the APK, extracted at install time: a much smaller download (libnode.so is large)
+            useLegacyPackaging = true
+        }
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(layout.buildDirectory.dir('generated/node-assets'))
+        }
+    }
+}
+
+// The Node.js Bridge (unchanged sources of ../bridge + the "ws" package + the Android launcher) travels inside the APK as one zip.
+def packNodeProject = tasks.register('packNodeProject', Zip) {
+    group = 'tysc'
+    description = 'Bundles the Node.js Bridge (src, web, ws) into assets/node-project.zip'
+    archiveFileName = 'node-project.zip'
+    destinationDirectory = layout.buildDirectory.dir('generated/node-assets')
+    from(bridgeDir) {
+        include 'package.json', 'src/**', 'web/**'
+    }
+    from(new File(bridgeDir, 'node_modules/ws')) {
+        into 'node_modules/ws'
+    }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    doFirst {
+        if (!new File(bridgeDir, 'node_modules/ws/package.json').exists()) {
+            throw new GradleException('bridge/node_modules/ws is missing: run "npm ci --omit=dev" inside the bridge folder first')
+        }
+        if (!new File(bridgeDir, 'src/android.js').exists()) {
+            throw new GradleException('bridge/src/android.js is missing')
+        }
+    }
+}
+
+// libnode.so (nodejs-mobile, Node.js 18 for Android) is not stored in the repository: the CI downloads it (android/README.md).
+def verifyNodeLibs = tasks.register('verifyNodeLibs') {
+    group = 'tysc'
+    doLast {
+        abiList.each { abi ->
+            def lib = file("src/main/jniLibs/${abi}/libnode.so")
+            if (!lib.isFile()) {
+                throw new GradleException("Missing ${lib}: download the nodejs-mobile Android libraries first (see android/README.md)")
+            }
+        }
+    }
+}
+
+tasks.named('preBuild') {
+    dependsOn packNodeProject, verifyNodeLibs
+}

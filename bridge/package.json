@@ -1,0 +1,22 @@
+{
+  "name": "tysc-bridge",
+  "version": "1.0.0",
+  "description": "Take Your Stream Chat: Bedrock Edition - Bridge (relays live stream chat into Minecraft Bedrock)",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "King Cat Uia (Bedrock port) - original mod by ijustseen",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "tysc-bridge": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

@@ -1,0 +1,228 @@
+{
+ "_comment": "Golden wire samples shared by the Bridge (encoder) and the Behavior Pack (parser). Key order inside payload strings is canonical: v,k,p,i,u,n,m,c,r,e,a,x,t. Optional keys c,r,e,a,x,t are omitted when absent/empty. Role flag order: f,s,v,m,h.",
+ "messages": [
+  {
+   "name": "twitch_roles_color",
+   "options": {
+    "maxChars": 200
+   },
+   "input": {
+    "kind": "chat",
+    "platform": "twitch",
+    "id": "a1",
+    "login": "viewer1",
+    "name": "Viewer1",
+    "text": "hello world",
+    "color": 16729344,
+    "roles": {
+     "subscriber": true,
+     "moderator": true
+    },
+    "emotes": [],
+    "ts": 1733300000000
+   },
+   "payload": "{\"v\":1,\"k\":\"c\",\"p\":\"tw\",\"i\":\"a1\",\"u\":\"viewer1\",\"n\":\"Viewer1\",\"m\":\"hello world\",\"c\":\"FF4500\",\"r\":\"sm\",\"t\":1733300000000}"
+  },
+  {
+   "name": "vietnamese_emote_action",
+   "options": {
+    "maxChars": 200
+   },
+   "input": {
+    "kind": "chat",
+    "platform": "twitch",
+    "id": "a2",
+    "login": "nguoi_dung",
+    "name": "Người Dùng",
+    "text": "Chào bạn Kappa",
+    "color": null,
+    "roles": {},
+    "emotes": [
+     {
+      "start": 9,
+      "end": 13
+     }
+    ],
+    "action": true
+   },
+   "payload": "{\"v\":1,\"k\":\"c\",\"p\":\"tw\",\"i\":\"a2\",\"u\":\"nguoi_dung\",\"n\":\"Người Dùng\",\"m\":\"Chào bạn Kappa\",\"e\":[[9,13]],\"a\":1}"
+  },
+  {
+   "name": "sanitise_at_section_control",
+   "options": {
+    "maxChars": 200
+   },
+   "input": {
+    "kind": "chat",
+    "platform": "youtube",
+    "id": "a3",
+    "login": "UCabc",
+    "name": "Hacker",
+    "text": "@everyone §cred\u0007 bell",
+    "roles": {
+     "broadcaster": true
+    },
+    "emotes": []
+   },
+   "payload": "{\"v\":1,\"k\":\"c\",\"p\":\"yt\",\"i\":\"a3\",\"u\":\"UCabc\",\"n\":\"Hacker\",\"m\":\"\\u0040everyone cred bell\",\"r\":\"h\"}"
+  },
+  {
+   "name": "tiktok_gift",
+   "options": {
+    "maxChars": 200
+   },
+   "input": {
+    "kind": "gift",
+    "platform": "tiktok",
+    "id": "99",
+    "login": "fan_01",
+    "name": "Fan 01",
+    "text": "Rose",
+    "count": 5,
+    "roles": {}
+   },
+   "payload": "{\"v\":1,\"k\":\"g\",\"p\":\"tt\",\"i\":\"99\",\"u\":\"fan_01\",\"n\":\"Fan 01\",\"m\":\"Rose\",\"x\":5}"
+  },
+  {
+   "name": "tiktok_follow",
+   "options": {
+    "maxChars": 200
+   },
+   "input": {
+    "kind": "follow",
+    "platform": "tiktok",
+    "id": "100",
+    "login": "new_fan",
+    "name": "New Fan",
+    "text": "",
+    "roles": {}
+   },
+   "payload": "{\"v\":1,\"k\":\"f\",\"p\":\"tt\",\"i\":\"100\",\"u\":\"new_fan\",\"n\":\"New Fan\",\"m\":\"\"}"
+  },
+  {
+   "name": "kick_truncate",
+   "options": {
+    "maxChars": 10
+   },
+   "input": {
+    "kind": "chat",
+    "platform": "kick",
+    "id": "k1",
+    "login": "streamer",
+    "name": "Streamer",
+    "text": "abcdefghijklmnop",
+    "roles": {
+     "vip": true,
+     "follower": true
+    }
+   },
+   "payload": "{\"v\":1,\"k\":\"c\",\"p\":\"kk\",\"i\":\"k1\",\"u\":\"streamer\",\"n\":\"Streamer\",\"m\":\"abcdefghi…\",\"r\":\"fv\"}"
+  }
+ ],
+ "status": {
+  "input": {
+   "platform": "twitch",
+   "state": "connected",
+   "code": "",
+   "detail": "",
+   "label": "mychannel"
+  },
+  "payload": "{\"v\":1,\"p\":\"tw\",\"s\":\"connected\",\"c\":\"\",\"d\":\"\",\"n\":\"mychannel\"}"
+ },
+ "hello": {
+  "input": {
+   "bridgeVersion": "1.0.0",
+   "now": 1733300000000,
+   "lang": "vi",
+   "platforms": {
+    "twitch": {
+     "state": "idle",
+     "enabled": true,
+     "channel": "mychannel"
+    },
+    "youtube": {
+     "state": "disabled",
+     "enabled": false,
+     "channel": ""
+    },
+    "kick": {
+     "state": "disabled",
+     "enabled": false,
+     "channel": ""
+    },
+    "tiktok": {
+     "state": "disabled",
+     "enabled": false,
+     "channel": ""
+    }
+   }
+  },
+  "payload": "{\"v\":1,\"b\":\"1.0.0\",\"t\":1733300000000,\"lang\":\"vi\",\"pf\":{\"tw\":{\"s\":\"idle\",\"en\":true,\"ch\":\"mychannel\"},\"yt\":{\"s\":\"disabled\",\"en\":false,\"ch\":\"\"},\"kk\":{\"s\":\"disabled\",\"en\":false,\"ch\":\"\"},\"tt\":{\"s\":\"disabled\",\"en\":false,\"ch\":\"\"}}}"
+ },
+ "ping": {
+  "input": {
+   "now": 1733300000000
+  },
+  "payload": "{\"v\":1,\"t\":1733300000000}"
+ },
+ "ack": {
+  "input": {
+   "q": 7
+  },
+  "payload": "{\"v\":1,\"q\":7}"
+ },
+ "notice": {
+  "input": {
+   "code": "ctl_ok",
+   "args": [
+    "start"
+   ]
+  },
+  "payload": "{\"v\":1,\"c\":\"ctl_ok\",\"a\":[\"start\"]}"
+ },
+ "control_tokens": [
+  {
+   "json": "{\"v\":1,\"q\":3,\"a\":\"set\",\"p\":\"tw\",\"en\":true,\"ch\":\"mychannel\"}",
+   "token": "TYSC1.eyJ2IjoxLCJxIjozLCJhIjoic2V0IiwicCI6InR3IiwiZW4iOnRydWUsImNoIjoibXljaGFubmVsIn0.3",
+   "q": 3
+  },
+  {
+   "json": "{\"v\":1,\"q\":4,\"a\":\"start\",\"p\":[\"tw\",\"yt\"]}",
+   "token": "TYSC1.eyJ2IjoxLCJxIjo0LCJhIjoic3RhcnQiLCJwIjpbInR3IiwieXQiXX0.4",
+   "q": 4
+  },
+  {
+   "json": "{\"v\":1,\"q\":5,\"a\":\"test\",\"m\":\"Xin chào từ Minecraft\"}",
+   "token": "TYSC1.eyJ2IjoxLCJxIjo1LCJhIjoidGVzdCIsIm0iOiJYaW4gY2jDoG8gdOG7qyBNaW5lY3JhZnQifQ.5",
+   "q": 5
+  }
+ ],
+ "scoreboard_list_outputs": [
+  {
+   "text": "Showing 3 tracked players:\nTYSC1.eyJ2IjoxLCJxIjozLCJhIjoic2V0IiwicCI6InR3IiwiZW4iOnRydWUsImNoIjoibXljaGFubmVsIn0.3, TYSC1.eyJ2IjoxLCJxIjo0LCJhIjoic3RhcnQiLCJwIjpbInR3IiwieXQiXX0.4, TYSC1.eyJ2IjoxLCJxIjo1LCJhIjoidGVzdCIsIm0iOiJYaW4gY2jDoG8gdOG7qyBNaW5lY3JhZnQifQ.5",
+   "expect_q": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "text": "§7There are 2 tracked entities:§r\n- TYSC1.eyJ2IjoxLCJxIjozLCJhIjoic2V0IiwicCI6InR3IiwiZW4iOnRydWUsImNoIjoibXljaGFubmVsIn0.3\n- TYSC1.eyJ2IjoxLCJxIjo1LCJhIjoidGVzdCIsIm0iOiJYaW4gY2jDoG8gdOG7qyBNaW5lY3JhZnQifQ.5",
+   "expect_q": [
+    3,
+    5
+   ]
+  },
+  {
+   "text": "Steve, Alex, TYSC1.eyJ2IjoxLCJxIjo0LCJhIjoic3RhcnQiLCJwIjpbInR3IiwieXQiXX0.4",
+   "expect_q": [
+    4
+   ]
+  },
+  {
+   "text": "No tracked players",
+   "expect_q": []
+  }
+ ],
+ "scriptevent_command_example": "scriptevent tysc:msg {\"v\":1,\"k\":\"c\",\"p\":\"tw\",\"i\":\"a1\",\"u\":\"viewer1\",\"n\":\"Viewer1\",\"m\":\"hello world\",\"c\":\"FF4500\",\"r\":\"sm\",\"t\":1733300000000}"
+}

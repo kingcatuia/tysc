@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tiếng Việt. Tiếng Anh (mặc định): values/strings.xml - hai tệp phải có cùng các khóa (tools/validate.mjs kiểm tra). -->
+<resources>
+    <string name="tagline">Đưa chat livestream vào Minecraft Bedrock</string>
+    <string name="btn_settings">Cài đặt</string>
+
+    <string name="status_stopped">Đã dừng</string>
+    <string name="status_starting">Đang khởi động…</string>
+    <string name="status_running">Đang chạy</string>
+    <string name="status_stopping">Đang dừng…</string>
+    <string name="status_error">Không khởi động được</string>
+    <string name="btn_start">Khởi động Bridge</string>
+    <string name="btn_stop">Dừng Bridge</string>
+    <string name="btn_stopping">Đang dừng…</string>
+
+    <string name="detail_stopped">Bridge chưa chạy. Nhấn “Khởi động Bridge”.</string>
+    <string name="detail_starting">Đang chuẩn bị Node.js tích hợp…</string>
+    <string name="detail_running">Cổng WebSocket %1$d · Cổng Dashboard %2$d</string>
+    <string name="detail_lan_on">Dashboard mở cho mạng nội bộ (cần mã truy cập)</string>
+    <string name="detail_mc_waiting">Minecraft: đang chờ lệnh /connect</string>
+    <string name="detail_mc_connected">Minecraft: đã kết nối (%1$d)</string>
+
+    <string name="err_port_in_use">Cổng %1$d (%2$s) đang được dùng. Hãy đổi cổng trong Cài đặt hoặc tắt ứng dụng đang dùng cổng đó.</string>
+    <string name="err_listen_failed">Không mở được cổng %1$d (%2$s): %3$s</string>
+    <string name="err_bad_args">Tùy chọn khởi chạy không hợp lệ: %1$s</string>
+    <string name="err_native">Không nạp được Node.js tích hợp trên thiết bị này (%1$s). Hãy dùng cách chạy bằng Termux trong hướng dẫn.</string>
+    <string name="err_crash_loop">Bridge liên tục dừng bất thường nên không được khởi động lại nữa. Hãy xem nhật ký console bên dưới.</string>
+    <string name="err_timeout">Bridge không khởi động được trong vòng một phút. Hãy xem nhật ký console bên dưới.</string>
+    <string name="err_prepare">Không chuẩn bị được các tệp của Bridge: %1$s</string>
+    <string name="err_node_exited">Node.js tích hợp dừng đột ngột (%1$s). Hãy xem nhật ký console bên dưới.</string>
+    <string name="which_ws">WebSocket</string>
+    <string name="which_web">Dashboard</string>
+
+    <string name="connect_title">Kết nối Minecraft</string>
+    <string name="connect_intro">Hãy khởi động Bridge, mở thế giới (bật cheat) rồi gõ một trong các lệnh sau vào khung chat Minecraft.</string>
+    <string name="connect_same">Minecraft chạy trên chính điện thoại này:</string>
+    <string name="connect_other">Minecraft trên thiết bị khác cùng Wi-Fi:</string>
+    <string name="connect_no_lan">Chưa thấy địa chỉ Wi-Fi / LAN. Hãy kết nối mạng (hoặc bật điểm phát sóng) trước.</string>
+    <string name="btn_copy_local">Sao chép</string>
+    <string name="btn_copy_lan">Sao chép lệnh LAN</string>
+    <string name="copied">Đã sao chép</string>
+
+    <string name="platforms_title">Nền tảng chat</string>
+    <string name="platforms_hint">Bật/tắt nền tảng, nhập tên kênh và kết nối từng nền tảng trong Dashboard.</string>
+    <string name="platforms_stopped">Hãy khởi động Bridge để xem các nền tảng.</string>
+    <string name="platform_line">%1$s: %2$s</string>
+    <string name="platform_channel"> · %1$s</string>
+    <string name="pf_state_idle">chưa kết nối</string>
+    <string name="pf_state_connecting">đang kết nối…</string>
+    <string name="pf_state_connected">đã kết nối</string>
+    <string name="pf_state_offline">ngoại tuyến</string>
+    <string name="pf_state_error">lỗi</string>
+    <string name="pf_state_disabled">đang tắt</string>
+    <string name="btn_connect_all">Kết nối tất cả</string>
+    <string name="btn_disconnect_all">Ngắt tất cả</string>
+    <string name="btn_dashboard">Mở Dashboard</string>
+    <string name="btn_dashboard_browser">Mở bằng trình duyệt</string>
+
+    <string name="bg_title">Chạy nền ổn định</string>
+    <string name="bg_text">Bridge chạy dưới dạng dịch vụ nền có thông báo. Nếu điện thoại tự dừng khi tắt màn hình, hãy cho phép ứng dụng này dùng pin không hạn chế.</string>
+    <string name="btn_battery">Cài đặt pin</string>
+
+    <string name="console_title">Nhật ký console</string>
+    <string name="btn_console_show">Hiện</string>
+    <string name="btn_console_hide">Ẩn</string>
+    <string name="console_empty">(trống)</string>
+
+    <string name="version_fmt">Phiên bản %1$s</string>
+    <string name="runtime_fmt">Node.js tích hợp %1$s (%2$s)</string>
+    <string name="credits_original">Tác giả bản gốc: ijustseen</string>
+    <string name="credits_port">Người thực hiện bản port Bedrock: King Cat Uia</string>
+    <string name="license_note">Giấy phép MIT. Mod gốc và phần ghi công nằm trong tệp NOTICE của dự án.</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="set_language">Ngôn ngữ</string>
+    <string name="set_server">Máy chủ</string>
+    <string name="set_ws_port">Cổng WebSocket (lệnh /connect của Minecraft)</string>
+    <string name="set_web_port">Cổng Dashboard</string>
+    <string name="set_lan">Cho phép thiết bị khác mở Dashboard (LAN)</string>
+    <string name="set_lan_hint">Cần mã truy cập. Minecraft luôn kết nối được tới cổng WebSocket qua mạng nội bộ.</string>
+    <string name="set_token">Mã truy cập (tùy chọn)</string>
+    <string name="set_token_hint">4–64 ký tự: chữ, số và . _ ~ -</string>
+    <string name="btn_generate">Tạo mã</string>
+    <string name="set_background">Chạy nền</string>
+    <string name="set_keep_awake">Giữ CPU và Wi-Fi hoạt động khi Bridge đang chạy</string>
+    <string name="set_keep_awake_hint">Tốn pin hơn nhưng chat vẫn chạy khi tắt màn hình.</string>
+    <string name="config_title">Tệp cấu hình</string>
+    <string name="config_hint">Kênh và tùy chọn nền tảng được lưu ở đây tự động. Hãy xuất ra để sao lưu.</string>
+    <string name="btn_export">Xuất…</string>
+    <string name="btn_import">Nhập…</string>
+    <string name="btn_reset">Đặt lại</string>
+    <string name="btn_save">Lưu</string>
+    <string name="saved">Đã lưu.</string>
+    <string name="saved_restart">Đã lưu. Hãy khởi động lại Bridge để áp dụng.</string>
+    <string name="err_port_range">Cổng phải nằm trong khoảng 1024–65535.</string>
+    <string name="err_ports_equal">Hai cổng phải khác nhau.</string>
+    <string name="err_token">Mã truy cập không hợp lệ.</string>
+    <string name="token_generated">Truy cập LAN cần mã truy cập: đã tạo một mã ngẫu nhiên.</string>
+    <string name="config_stop_first">Hãy dừng Bridge trước.</string>
+    <string name="config_none">Chưa có tệp cấu hình. Hãy khởi động Bridge một lần.</string>
+    <string name="export_ok">Đã xuất.</string>
+    <string name="export_failed">Xuất thất bại: %1$s</string>
+    <string name="import_ok">Đã nhập. Hãy khởi động Bridge để dùng.</string>
+    <string name="import_bad">Tệp này không phải cấu hình hợp lệ (đối tượng JSON).</string>
+    <string name="import_failed">Nhập thất bại: %1$s</string>
+    <string name="reset_confirm">Xóa cấu hình đã lưu (kênh và tùy chọn nền tảng)?</string>
+    <string name="reset_ok">Đã xóa cấu hình.</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_delete">Xóa</string>
+
+    <string name="dashboard_title">Dashboard</string>
+    <string name="btn_close">Đóng</string>
+    <string name="btn_reload">Tải lại</string>
+    <string name="btn_browser">Trình duyệt</string>
+    <string name="dash_unreachable">Không mở được Dashboard. Hãy khởi động Bridge trước.</string>
+    <string name="err_no_browser">Không tìm thấy trình duyệt.</string>
+
+    <string name="channel_name">Trạng thái Bridge</string>
+    <string name="channel_desc">Hiển thị khi Bridge đang chạy</string>
+    <string name="notif_starting">Đang khởi động…</string>
+    <string name="notif_running">Đang chạy · WebSocket %1$d · Dashboard %2$d</string>
+    <string name="notif_stopping">Đang dừng…</string>
+    <string name="notif_stop">Dừng</string>
+</resources>

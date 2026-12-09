@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>Take Your Stream Chat Bridge</title>
+<style>
+:root{--bg:#0f1419;--card:#161d27;--card2:#1c2531;--line:#263241;--text:#e6edf3;--muted:#8b98a5;--accent:#4cc9a4;--accent-ink:#06261d;--danger:#ff6b6b;--warn:#f5a524;--ok:#4cc9a4;--chip:#223044;--radius:14px}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f3f5f7;--card:#fff;--card2:#f6f8fa;--line:#dde3ea;--text:#18222d;--muted:#5d6b79;--accent:#0b9a73;--accent-ink:#fff;--danger:#d63b3b;--warn:#b86e00;--ok:#0b9a73;--chip:#e8eef4}}
+:root[data-theme=light]{--bg:#f3f5f7;--card:#fff;--card2:#f6f8fa;--line:#dde3ea;--text:#18222d;--muted:#5d6b79;--accent:#0b9a73;--accent-ink:#fff;--danger:#d63b3b;--warn:#b86e00;--ok:#0b9a73;--chip:#e8eef4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:1080px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0 8px}
+h1{font-size:20px;margin:0;letter-spacing:.2px}
+h1 small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grow{flex:1 1 auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card.wide{grid-column:1/-1}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted);display:inline-block;flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--danger)}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);font-size:12px;line-height:20px;white-space:nowrap}
+.chip.ok{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.chip.bad{background:color-mix(in srgb,var(--danger) 22%,transparent);color:var(--danger)}
+.chip.warn{background:color-mix(in srgb,var(--warn) 24%,transparent);color:var(--warn)}
+button,select,input[type=text],input[type=number]{font:inherit;color:inherit}
+button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.danger{border-color:color-mix(in srgb,var(--danger) 60%,var(--line));color:var(--danger)}
+button:disabled{opacity:.5;cursor:default}
+button.small{min-height:34px;padding:0 12px;font-size:13px}
+input[type=text],input[type=number],select{min-height:42px;width:100%;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2)}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label.field{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.switch{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--accent)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.cmd{display:flex;gap:8px;align-items:center;margin:6px 0}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.steps{margin:8px 0 0;padding-left:20px}.steps li{margin:3px 0}
+.pf{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2)}
+.pf+.pf{margin-top:10px}
+.pf-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pf-head strong{font-size:15px}
+.swatch{width:10px;height:22px;border-radius:3px;flex:none}
+.pf-grid{display:grid;gap:8px;grid-template-columns:1fr;margin-top:6px}
+.pf-stat{font-size:12px;color:var(--muted)}
+#feed{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:6px 10px}
+.msg{padding:5px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.msg:last-child{border-bottom:0}
+.msg .t{font-size:11px;color:var(--muted)}
+.msg .who{font-weight:600}
+.msg.gift .body,.msg.follow .body{color:var(--warn)}
+.msg.me .body{font-style:italic}
+.emote{height:1.6em;vertical-align:middle}
+.emote-text{color:#c78bff;font-weight:600}
+.role{font-size:10px;padding:0 5px;border-radius:4px;background:var(--chip);color:var(--muted);text-transform:uppercase}
+.empty{color:var(--muted);padding:14px 0;text-align:center}
+#logbox{max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.l-warn{color:var(--warn)}.l-error{color:var(--danger)}.l-debug{color:var(--muted)}
+details>summary{cursor:pointer;min-height:34px;display:flex;align-items:center;gap:8px}
+footer{margin:22px 0 6px;color:var(--muted);font-size:13px;text-align:center}
+footer p{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:36px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+@media (max-width:520px){body{padding-left:12px;padding-right:12px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span data-i="app">Take Your Stream Chat Bridge</span><small data-i="tagline"></small></h1>
+  <div class="row">
+    <span id="live" class="chip" role="status"></span>
+    <div class="seg" role="group" aria-label="Language / Ngôn ngữ">
+      <button type="button" id="lang-vi" aria-pressed="false">Tiếng Việt</button>
+      <button type="button" id="lang-en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="card" aria-labelledby="h-mc">
+    <h2 id="h-mc"><span class="dot" id="mc-dot"></span><span data-i="mc_title"></span></h2>
+    <div id="mc-status" class="small"></div>
+    <p class="small muted" id="mc-ctl"></p>
+    <div id="mc-err" class="small chip bad" hidden></div>
+    <h3 class="small" style="margin:14px 0 4px" data-i="mc_cmd_title"></h3>
+    <div id="mc-cmds"></div>
+    <ol class="steps small muted">
+      <li data-i="mc_step1"></li>
+      <li data-i="mc_step2"></li>
+      <li data-i="mc_step3"></li>
+      <li data-i="mc_step4"></li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-pf">
+    <h2 id="h-pf"><span data-i="pf_title"></span></h2>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" class="primary grow" id="start-all" data-i="start_all"></button>
+      <button type="button" class="grow" id="stop-all" data-i="stop_all"></button>
+    </div>
+    <div id="platforms"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-set">
+    <h2 id="h-set"><span data-i="set_title"></span></h2>
+    <label class="field" for="set-maxchars" data-i="set_maxchars"></label>
+    <input id="set-maxchars" type="number" min="20" max="300" step="10" inputmode="numeric">
+    <label class="field" for="set-rate" data-i="set_rate"></label>
+    <input id="set-rate" type="number" min="1" max="20" step="1" inputmode="numeric">
+    <label class="switch"><input id="set-autostart" type="checkbox"><span data-i="set_autostart"></span></label>
+    <label class="switch"><input id="set-poll" type="checkbox"><span data-i="set_poll"></span></label>
+    <p class="small muted" data-i="set_note"></p>
+  </section>
+
+  <section class="card wide" aria-labelledby="h-prev">
+    <h2 id="h-prev"><span data-i="prev_title"></span><span class="chip" id="prev-count">0</span></h2>
+    <div class="row" style="margin-bottom:10px">
+      <input id="test-text" type="text" class="grow" maxlength="200" style="flex:1 1 220px" data-ph="prev_test_ph">
+      <button type="button" class="primary" id="test-send" data-i="prev_test_btn"></button>
+      <button type="button" id="feed-clear" data-i="prev_clear"></button>
+    </div>
+    <div id="feed" aria-live="polite"><div class="empty" id="feed-empty" data-i="prev_empty"></div></div>
+  </section>
+
+  <section class="card wide">
+    <details>
+      <summary><strong data-i="log_title"></strong></summary>
+      <div id="logbox" class="mono small" style="margin-top:8px"></div>
+    </details>
+  </section>
+</div>
+
+<footer>
+  <p><strong data-i="app"></strong> <span id="ver"></span></p>
+  <p data-i="credit_original"></p>
+  <p data-i="credit_port"></p>
+  <p data-i="foot_note"></p>
+</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var PLAT = [
+    { id: 'twitch', name: 'Twitch', color: '#9146ff' },
+    { id: 'youtube', name: 'YouTube', color: '#ff3b3b' },
+    { id: 'kick', name: 'Kick', color: '#53fc18' },
+    { id: 'tiktok', name: 'TikTok', color: '#25f4ee' }
+  ];
+  var MAX_FEED = 100;
+
+  var T = {
+    vi: {
+      app: 'Take Your Stream Chat Bridge',
+      tagline: 'Đưa chat livestream vào Minecraft Bedrock',
+      live_on: 'Đang kết nối với Bridge', live_off: 'Mất kết nối với Bridge…',
+      mc_title: 'Minecraft', mc_waiting: 'Đang chờ Minecraft kết nối…', mc_connected: 'Minecraft đã kết nối', mc_from: 'từ',
+      mc_ctl_ok: 'Kênh điều khiển trong game hoạt động: các nút Bắt đầu / Dừng trong add-on điều khiển được Bridge.',
+      mc_ctl_unknown: 'Chưa thấy lệnh điều khiển nào từ add-on. Bạn vẫn dùng được trang này (hoặc gõ !tysc start trong chat game).',
+      mc_cmd_title: 'Lệnh gõ trong Minecraft', mc_copy: 'Chép', mc_copied: 'Đã chép!', mc_local: 'cùng thiết bị',
+      mc_step1: 'Mở thế giới có cài add-on, bật Cheat (cho phép lệnh).',
+      mc_step2: 'Tắt “Require Encrypted Websockets” trong Cài đặt (nếu có mục này).',
+      mc_step3: 'Mở khung chat và dán một trong các lệnh /connect ở trên.',
+      mc_step4: 'Tới đây bấm “Bắt đầu” bên cạnh, rồi thử gửi tin thử ở mục Xem trước.',
+      mc_no_lan: 'Không tìm thấy địa chỉ mạng LAN. Hãy dùng IP của thiết bị này.',
+      pf_title: 'Nền tảng livestream', start_all: 'Bắt đầu tất cả', stop_all: 'Dừng tất cả',
+      pf_enabled: 'Bật', pf_channel: 'Kênh', connect: 'Kết nối', disconnect: 'Ngắt',
+      ph_twitch: 'tên kênh hoặc link twitch.tv/…', ph_youtube: '@handle, link live hoặc ID video', ph_kick: 'tên kênh hoặc link kick.com/…', ph_tiktok: '@tên_người_dùng',
+      kick_room: 'Chatroom ID (tùy chọn)', kick_room_hint: 'Chỉ cần khi Kick chặn tra cứu tự động (lỗi “bị chặn”).',
+      tt_gifts: 'Hiện quà tặng', tt_follows: 'Hiện lượt theo dõi', msgs: 'tin đã chuyển', dropped: 'bỏ qua',
+      st_idle: 'chờ', st_connecting: 'đang kết nối', st_connected: 'đã kết nối', st_offline: 'ngoại tuyến', st_error: 'lỗi', st_disabled: 'đã tắt',
+      code_not_live: 'Kênh chưa phát trực tiếp', code_no_live_room: 'Không tìm thấy phòng live', code_no_live_chat: 'Buổi phát này không có chat trực tiếp',
+      code_user_not_found: 'Không tìm thấy kênh', code_blocked: 'Nền tảng đã chặn yêu cầu', code_network: 'Lỗi mạng', code_bad_config: 'Hãy kiểm tra tên kênh',
+      code_connect: 'Không kết nối được', code_generic: 'Lỗi không xác định',
+      set_title: 'Cài đặt Bridge', set_maxchars: 'Số ký tự tối đa mỗi tin gửi vào game (20–300)', set_rate: 'Số tin tối đa mỗi giây gửi vào game (1–20)',
+      set_autostart: 'Tự kết nối các nền tảng đã bật khi Bridge khởi động', set_poll: 'Cho phép add-on điều khiển Bridge (kênh bảng điểm, thử nghiệm)',
+      set_note: 'Ngôn ngữ ở góc trên cũng là ngôn ngữ của cửa sổ lệnh và của tin Bridge trả lời trong game. Nội dung chat không bao giờ bị dịch.',
+      prev_title: 'Xem trước chat', prev_test_ph: 'Nội dung tin thử…', prev_test_btn: 'Gửi tin thử', prev_clear: 'Xóa', prev_empty: 'Chưa có tin nào. Bấm “Gửi tin thử” hoặc bắt đầu một nền tảng.',
+      test_tag: 'thử', gift_text: 'tặng', follow_text: 'đã theo dõi',
+      role_h: 'chủ kênh', role_m: 'mod', role_v: 'vip', role_s: 'sub', role_f: 'follow',
+      log_title: 'Nhật ký', saved: 'Đã lưu', error: 'Lỗi', started: 'Đã bật', nothing: 'Không có gì để bật (hãy bật nền tảng và nhập kênh)',
+      restart: 'Đổi cổng cần khởi động lại Bridge',
+      credit_original: 'Tác giả bản gốc: ijustseen', credit_port: 'Người thực hiện bản port Bedrock: King Cat Uia',
+      foot_note: 'Dự án cộng đồng, không liên kết với Mojang, Microsoft, Twitch, YouTube, Kick hay TikTok. Giấy phép MIT.'
+    },
+    en: {
+      app: 'Take Your Stream Chat Bridge',
+      tagline: 'Brings live-stream chat into Minecraft Bedrock',
+      live_on: 'Connected to the Bridge', live_off: 'Lost connection to the Bridge…',
+      mc_title: 'Minecraft', mc_waiting: 'Waiting for Minecraft to connect…', mc_connected: 'Minecraft is connected', mc_from: 'from',
+      mc_ctl_ok: 'The in-game control channel works: the Start / Stop buttons of the add-on control this Bridge.',
+      mc_ctl_unknown: 'No control command from the add-on seen yet. You can still use this page (or type !tysc start in the game chat).',
+      mc_cmd_title: 'Command to type in Minecraft', mc_copy: 'Copy', mc_copied: 'Copied!', mc_local: 'same device',
+      mc_step1: 'Open a world that has the add-on and turn Cheats (commands) on.',
+      mc_step2: 'Turn OFF “Require Encrypted Websockets” in Settings (if the option exists).',
+      mc_step3: 'Open the chat and paste one of the /connect commands above.',
+      mc_step4: 'Then press “Start” next to it and send a test message from the Preview card.',
+      mc_no_lan: 'No LAN address found. Use the IP address of this device.',
+      pf_title: 'Streaming platforms', start_all: 'Start all', stop_all: 'Stop all',
+      pf_enabled: 'Enabled', pf_channel: 'Channel', connect: 'Connect', disconnect: 'Disconnect',
+      ph_twitch: 'channel name or twitch.tv/… link', ph_youtube: '@handle, live link or video ID', ph_kick: 'channel name or kick.com/… link', ph_tiktok: '@username',
+      kick_room: 'Chatroom ID (optional)', kick_room_hint: 'Only needed when Kick blocks the automatic lookup (“blocked” error).',
+      tt_gifts: 'Show gifts', tt_follows: 'Show follows', msgs: 'messages relayed', dropped: 'skipped',
+      st_idle: 'idle', st_connecting: 'connecting', st_connected: 'connected', st_offline: 'offline', st_error: 'error', st_disabled: 'disabled',
+      code_not_live: 'The channel is not live', code_no_live_room: 'No live room found', code_no_live_chat: 'This stream has no live chat',
+      code_user_not_found: 'Channel not found', code_blocked: 'The platform blocked the request', code_network: 'Network problem', code_bad_config: 'Check the channel name',
+      code_connect: 'Could not connect', code_generic: 'Unexpected error',
+      set_title: 'Bridge settings', set_maxchars: 'Max characters per message sent to the game (20–300)', set_rate: 'Max messages per second sent to the game (1–20)',
+      set_autostart: 'Connect the enabled platforms automatically when the Bridge starts', set_poll: 'Let the add-on control the Bridge (scoreboard channel, experimental)',
+      set_note: 'The language selector at the top is also the language of the console window and of the Bridge replies in the game. Chat content is never translated.',
+      prev_title: 'Chat preview', prev_test_ph: 'Test message text…', prev_test_btn: 'Send test message', prev_clear: 'Clear', prev_empty: 'No messages yet. Press “Send test message” or start a platform.',
+      test_tag: 'test', gift_text: 'sent', follow_text: 'followed',
+      role_h: 'host', role_m: 'mod', role_v: 'vip', role_s: 'sub', role_f: 'follower',
+      log_title: 'Log', saved: 'Saved', error: 'Error', started: 'Started', nothing: 'Nothing to start (enable a platform and enter a channel)',
+      restart: 'Changing a port needs a Bridge restart',
+      credit_original: 'Original Mod Author: ijustseen', credit_port: 'Bedrock Port Developer: King Cat Uia',
+      foot_note: 'Community project, not affiliated with Mojang, Microsoft, Twitch, YouTube, Kick or TikTok. MIT license.'
+    }
+  };
+
+  var state = null, lang = 'vi', feedCount = 0, toastTimer = null;
+  function $(id) { return document.getElementById(id); }
+  function tr(k) { var d = T[lang] || T.vi; return d[k] !== undefined ? d[k] : (T.en[k] !== undefined ? T.en[k] : k); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function api(path, body) {
+    return fetch(path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-tysc': '1' }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad_response' }; }); })
+      .catch(function () { return { ok: false, error: 'network' }; });
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-i]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = tr(nodes[i].getAttribute('data-i'));
+    var ph = document.querySelectorAll('[data-ph]');
+    for (var j = 0; j < ph.length; j++) ph[j].setAttribute('placeholder', tr(ph[j].getAttribute('data-ph')));
+    $('lang-vi').setAttribute('aria-pressed', String(lang === 'vi'));
+    $('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
+    document.title = 'Take Your Stream Chat Bridge';
+  }
+
+  // ------------------------------------------------------------------ platforms
+  var pfEls = {};
+  function buildPlatforms() {
+    var root = $('platforms');
+    PLAT.forEach(function (p) {
+      var box = el('div', 'pf'), head = el('div', 'pf-head');
+      var sw = el('span', 'swatch'); sw.style.background = p.color; head.appendChild(sw);
+      head.appendChild(el('strong', null, p.name));
+      var chip = el('span', 'chip'); head.appendChild(chip);
+      var sp = el('span', 'grow'); head.appendChild(sp);
+      var btn = el('button', 'small'); btn.type = 'button'; head.appendChild(btn);
+      box.appendChild(head);
+
+      var grid = el('div', 'pf-grid');
+      var en = el('label', 'switch'), enIn = el('input'); enIn.type = 'checkbox'; en.appendChild(enIn);
+      var enTx = el('span'); en.appendChild(enTx); grid.appendChild(en);
+      var chIn = el('input'); chIn.type = 'text'; chIn.maxLength = 200; chIn.autocomplete = 'off'; chIn.spellcheck = false; chIn.setAttribute('autocapitalize', 'none');
+      grid.appendChild(chIn);
+      var extra = {};
+      if (p.id === 'kick') {
+        var rl = el('label', 'field'); rl.setAttribute('for', 'kick-room'); grid.appendChild(rl);
+        var ri = el('input'); ri.type = 'text'; ri.id = 'kick-room'; ri.inputMode = 'numeric'; ri.maxLength = 20; ri.autocomplete = 'off'; grid.appendChild(ri);
+        var rh = el('div', 'small muted'); grid.appendChild(rh);
+        extra.room = ri; extra.roomLabel = rl; extra.roomHint = rh;
+      }
+      if (p.id === 'tiktok') {
+        var g = el('label', 'switch'), gi = el('input'); gi.type = 'checkbox'; g.appendChild(gi); var gt = el('span'); g.appendChild(gt); grid.appendChild(g);
+        var f = el('label', 'switch'), fi = el('input'); fi.type = 'checkbox'; f.appendChild(fi); var ft = el('span'); f.appendChild(ft); grid.appendChild(f);
+        extra.gifts = gi; extra.giftsText = gt; extra.follows = fi; extra.followsText = ft;
+      }
+      var stat = el('div', 'pf-stat'); grid.appendChild(stat);
+      var detail = el('div', 'small'); grid.appendChild(detail);
+      box.appendChild(grid); root.appendChild(box);
+
+      pfEls[p.id] = { chip: chip, btn: btn, en: enIn, enText: enTx, ch: chIn, stat: stat, detail: detail, extra: extra };
+
+      enIn.addEventListener('change', function () { savePlatform(p.id, { enabled: enIn.checked }); });
+      chIn.addEventListener('change', function () { savePlatform(p.id, { channel: chIn.value }); });
+      chIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') chIn.blur(); });
+      if (extra.room) extra.room.addEventListener('change', function () { savePlatform(p.id, { chatroomId: extra.room.value }); });
+      if (extra.gifts) extra.gifts.addEventListener('change', function () { savePlatform(p.id, { gifts: extra.gifts.checked }); });
+      if (extra.follows) extra.follows.addEventListener('change', function () { savePlatform(p.id, { follows: extra.follows.checked }); });
+      btn.addEventListener('click', function () {
+        var running = state && state.platforms[p.id] && state.platforms[p.id].running;
+        btn.disabled = true;
+        api(running ? '/api/stop' : '/api/start', { platforms: [p.id] }).then(function (r) {
+          btn.disabled = false;
+          if (!r.ok) toast(tr('error') + ': ' + (r.error || ''));
+          else if (!running && r.started && r.started.length === 0) toast(tr('nothing'));
+        });
+      });
+    });
+  }
+
+  function savePlatform(id, patch) {
+    var body = { platforms: {} }; body.platforms[id] = patch;
+    api('/api/config', body).then(function (r) { if (!r.ok) toast(tr('error') + ': ' + (r.error || '')); else { applyState(r); toast(tr('saved')); } });
+  }
+
+  function renderPlatforms() {
+    PLAT.forEach(function (p) {
+      var s = state.platforms[p.id], e = pfEls[p.id];
+      var cls = s.state === 'connected' ? 'ok' : (s.state === 'error' ? 'bad' : (s.state === 'connecting' ? 'warn' : ''));
+      e.chip.className = 'chip ' + cls;
+      e.chip.textContent = tr('st_' + s.state);
+      e.btn.textContent = s.running ? tr('disconnect') : tr('connect');
+      e.btn.className = 'small ' + (s.running ? 'danger' : 'primary');
+      e.enText.textContent = tr('pf_enabled');
+      e.ch.setAttribute('placeholder', tr('ph_' + p.id));
+      e.ch.setAttribute('aria-label', p.name + ' – ' + tr('pf_channel'));
+      if (document.activeElement !== e.en) e.en.checked = !!s.enabled;
+      if (document.activeElement !== e.ch) e.ch.value = s.channel || '';
+      if (e.extra.room) {
+        e.extra.roomLabel.textContent = tr('kick_room'); e.extra.roomHint.textContent = tr('kick_room_hint');
+        if (document.activeElement !== e.extra.room) e.extra.room.value = s.chatroomId || '';
+      }
+      if (e.extra.gifts) {
+        e.extra.giftsText.textContent = tr('tt_gifts'); e.extra.followsText.textContent = tr('tt_follows');
+        if (document.activeElement !== e.extra.gifts) e.extra.gifts.checked = !!s.gifts;
+        if (document.activeElement !== e.extra.follows) e.extra.follows.checked = !!s.follows;
+      }
+      var st = s.stats || {};
+      var dropped = (st.duplicates || 0) + (st.rateLimited || 0) + (st.gated || 0);
+      e.stat.textContent = (st.forwarded || 0) + ' ' + tr('msgs') + (dropped ? ' · ' + dropped + ' ' + tr('dropped') : '');
+      var msg = '';
+      if (s.code) msg = tr('code_' + s.code) + (s.detail ? ' (' + s.detail + ')' : '');
+      e.detail.textContent = msg; e.detail.className = 'small ' + (s.state === 'error' ? 'l-error' : 'muted');
+    });
+  }
+
+  // ------------------------------------------------------------------ minecraft + settings
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+    toast(tr('mc_copied'));
+  }
+
+  function renderMc() {
+    var m = state.minecraft, dot = $('mc-dot');
+    dot.className = 'dot ' + (m.connected ? 'ok' : 'warn');
+    var s = $('mc-status'); s.textContent = '';
+    if (m.connected) {
+      var from = m.sessions.map(function (x) { return x.remote; }).join(', ');
+      s.textContent = tr('mc_connected') + ' ' + tr('mc_from') + ' ' + from;
+    } else s.textContent = tr('mc_waiting');
+    $('mc-ctl').textContent = m.controlSeen ? tr('mc_ctl_ok') : tr('mc_ctl_unknown');
+    var err = $('mc-err'); err.hidden = !m.lastError; err.textContent = m.lastError || '';
+    var box = $('mc-cmds'), key = JSON.stringify([m.commands, m.localCommand, lang]);
+    if (box.getAttribute('data-key') !== key) {
+      box.setAttribute('data-key', key); box.textContent = '';
+      var list = m.commands.map(function (c) { return { c: c, note: '' }; });
+      list.push({ c: m.localCommand, note: tr('mc_local') });
+      if (!m.commands.length) box.appendChild(el('div', 'small muted', tr('mc_no_lan')));
+      list.forEach(function (it) {
+        var row = el('div', 'cmd'), code = el('code', null, it.c); row.appendChild(code);
+        if (it.note) row.appendChild(el('span', 'chip', it.note));
+        var b = el('button', 'small', tr('mc_copy')); b.type = 'button';
+        b.addEventListener('click', function () { copyText(it.c); });
+        row.appendChild(b); box.appendChild(row);
+      });
+    }
+  }
+
+  function renderSettings() {
+    var c = state.config;
+    if (document.activeElement !== $('set-maxchars')) $('set-maxchars').value = c.minecraft.maxChars;
+    if (document.activeElement !== $('set-rate')) $('set-rate').value = c.minecraft.maxPerSecond;
+    if (document.activeElement !== $('set-autostart')) $('set-autostart').checked = !!c.autostart;
+    if (document.activeElement !== $('set-poll')) $('set-poll').checked = !!c.minecraft.controlPoll;
+  }
+
+  function saveSettings(patch) {
+    api('/api/config', patch).then(function (r) {
+      if (!r.ok) { toast(tr('error') + ': ' + (r.error || '')); return; }
+      applyState(r); toast(r.restartRequired ? tr('restart') : tr('saved'));
+    });
+  }
+
+  // ------------------------------------------------------------------ preview feed
+  function validHex(c) { return /^#[0-9a-fA-F]{6}$/.test(c || ''); }
+  function readable(hex) {
+    var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    var dark = !(document.documentElement.getAttribute('data-theme') === 'light' || (document.documentElement.getAttribute('data-theme') !== 'dark' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches));
+    return dark ? lum > 0.25 : lum < 0.75;
+  }
+  function httpsUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u); }
+
+  function addMessage(v) {
+    var feed = $('feed'), empty = $('feed-empty'); if (empty) empty.hidden = true;
+    var stick = feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 24;
+    var row = el('div', 'msg ' + (v.kind === 'gift' ? 'gift' : (v.kind === 'follow' ? 'follow' : (v.action ? 'me' : ''))));
+    row.appendChild(el('span', 't', new Date(v.ts || Date.now()).toLocaleTimeString()));
+    var pl = PLAT.filter(function (p) { return p.id === v.platform; })[0];
+    var tag = el('span', 'chip', pl ? pl.name : v.platform); if (pl) tag.style.borderLeft = '4px solid ' + pl.color; row.appendChild(tag);
+    if (v.test) row.appendChild(el('span', 'chip warn', tr('test_tag')));
+    var roles = String(v.roles || '');
+    var names = { h: 'role_h', m: 'role_m', v: 'role_v', s: 'role_s', f: 'role_f' };
+    for (var i = 0; i < roles.length; i++) if (names[roles[i]]) row.appendChild(el('span', 'role', tr(names[roles[i]])));
+    var who = el('span', 'who', v.name || v.login || '?');
+    if (validHex(v.color) && readable(v.color)) who.style.color = v.color;
+    row.appendChild(who);
+    var body = el('span', 'body');
+    if (v.kind === 'gift') body.textContent = tr('gift_text') + ' ' + (v.text || '') + (v.count > 1 ? ' ×' + v.count : '');
+    else if (v.kind === 'follow') body.textContent = tr('follow_text');
+    else {
+      var text = String(v.text || ''), pos = 0, emotes = (v.emotes || []).slice().sort(function (a, b) { return a.start - b.start; });
+      emotes.forEach(function (e) {
+        if (e.start < pos) return;
+        if (e.start > pos) body.appendChild(document.createTextNode(text.slice(pos, e.start)));
+        if (httpsUrl(e.url)) { var img = el('img', 'emote'); img.src = e.url; img.alt = e.name; img.title = e.name; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; body.appendChild(img); }
+        else body.appendChild(el('span', 'emote-text', e.name));
+        pos = e.end + 1;
+      });
+      if (pos < text.length) body.appendChild(document.createTextNode(text.slice(pos)));
+    }
+    row.appendChild(body); feed.appendChild(row); feedCount++;
+    while (feed.querySelectorAll('.msg').length > MAX_FEED) feed.removeChild(feed.querySelector('.msg'));
+    $('prev-count').textContent = String(Math.min(feedCount, MAX_FEED));
+    if (stick) feed.scrollTop = feed.scrollHeight;
+  }
+
+  function renderLogs() {
+    var box = $('logbox'); box.textContent = '';
+    (state.logs || []).forEach(function (e) { appendLog(e, box); });
+    box.scrollTop = box.scrollHeight;
+  }
+  function appendLog(e, box) {
+    box = box || $('logbox');
+    var d = new Date(e.t), p = function (n) { return String(n).length < 2 ? '0' + n : String(n); };
+    var line = el('div', 'l-' + e.level, p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + ' [' + e.scope + '] ' + e.text);
+    box.appendChild(line);
+    while (box.childNodes.length > 150) box.removeChild(box.firstChild);
+  }
+
+  // ------------------------------------------------------------------ state
+  function applyState(s) {
+    if (!s || !s.platforms) return;
+    state = s;
+    var newLang = s.app && s.app.lang === 'en' ? 'en' : 'vi';
+    if (newLang !== lang) { lang = newLang; applyI18n(); }
+    $('ver').textContent = s.app && s.app.version ? 'v' + s.app.version : '';
+    renderMc(); renderPlatforms(); renderSettings();
+  }
+
+  function connectEvents() {
+    var es = new EventSource('/api/events'), logFirst = true;
+    es.addEventListener('open', function () { setLive(true); });
+    es.addEventListener('error', function () { setLive(false); });
+    es.addEventListener('state', function (e) {
+      try { var s = JSON.parse(e.data); applyState(s); if (logFirst) { renderLogs(); logFirst = false; } } catch (x) {}
+    });
+    es.addEventListener('message', function (e) { try { addMessage(JSON.parse(e.data)); } catch (x) {} });
+    es.addEventListener('log', function (e) { try { appendLog(JSON.parse(e.data)); } catch (x) {} });
+  }
+
+  function setLive(on) {
+    var c = $('live'); c.className = 'chip ' + (on ? 'ok' : 'bad'); c.textContent = on ? tr('live_on') : tr('live_off');
+  }
+
+  function init() {
+    applyI18n(); buildPlatforms(); setLive(false);
+    $('lang-vi').addEventListener('click', function () { saveSettings({ lang: 'vi' }); });
+    $('lang-en').addEventListener('click', function () { saveSettings({ lang: 'en' }); });
+    $('start-all').addEventListener('click', function () {
+      api('/api/start', {}).then(function (r) { if (!r.ok) toast(tr('error') + ': ' + (r.error || '')); else if (!r.started.length) toast(tr('nothing')); else toast(tr('started')); });
+    });
+    $('stop-all').addEventListener('click', function () { api('/api/stop', {}); });
+    $('test-send').addEventListener('click', function () { api('/api/test', { text: $('test-text').value }); });
+    $('test-text').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('test-send').click(); });
+    $('feed-clear').addEventListener('click', function () {
+      var feed = $('feed'), rows = feed.querySelectorAll('.msg');
+      for (var i = 0; i < rows.length; i++) feed.removeChild(rows[i]);
+      feedCount = 0; $('prev-count').textContent = '0'; $('feed-empty').hidden = false;
+    });
+    $('set-maxchars').addEventListener('change', function () { saveSettings({ minecraft: { maxChars: Number($('set-maxchars').value) } }); });
+    $('set-rate').addEventListener('change', function () { saveSettings({ minecraft: { maxPerSecond: Number($('set-rate').value) } }); });
+    $('set-autostart').addEventListener('change', function () { saveSettings({ autostart: $('set-autostart').checked }); });
+    $('set-poll').addEventListener('change', function () { saveSettings({ minecraft: { controlPoll: $('set-poll').checked } }); });
+    fetch('/api/state').then(function (r) { return r.json(); }).then(function (s) { applyState(s); renderLogs(); }).catch(function () {});
+    connectEvents();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

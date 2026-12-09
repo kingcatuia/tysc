@@ -26,3 +26,8 @@ captures/
 *.jks
 *.keystore
 *.p12
+# ... except the PUBLIC development key of the APK (android/README.md): it is not a secret
+!android/dev-signing.keystore
+
+# nodejs-mobile libraries are downloaded by the build, never stored
+android/app/src/main/jniLibs/
