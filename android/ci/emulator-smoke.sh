@@ -37,7 +37,48 @@ node_pid() { adb shell pidof "$PKG:node" 2>/dev/null | tr -d '\r' | awk '{print 
 forward()  { adb forward "tcp:$WS" "tcp:$WS" >/dev/null; adb forward "tcp:$WEB" "tcp:$WEB" >/dev/null; }
 status_text() { ui text statusText 2>/dev/null | tr -d '\r'; }
 
+APPDIR="/data/data/$PKG/files"
+ROOTED=0
+DIAG_DONE=0
+# Prints what the app itself recorded (needs root, which the userdebug emulator image allows), the UI texts and the relevant logcat lines.
+# The artifact download is not possible from every environment, so the evidence has to be in the job log itself.
+diag() {
+  DIAG_DONE=1
+  log ""
+  log "---- diagnostics: $1"
+  if [ "$ROOTED" = "1" ]; then
+    for f in run/status.json run/desired; do
+      log "--- $f"
+      adb shell "cat $APPDIR/$f 2>&1" | tr -d '\r' | tee -a "$RESULTS"
+      echo | tee -a "$RESULTS" >/dev/null
+    done
+    log "--- run/console.log (last 60 lines)"
+    adb shell "tail -n 60 $APPDIR/run/console.log 2>&1" | tr -d '\r' | tee -a "$RESULTS"
+    log "--- files of the app"
+    adb shell "ls -la $APPDIR $APPDIR/node $APPDIR/node/src $APPDIR/data 2>&1 | head -60" | tr -d '\r' | tee -a "$RESULTS"
+  else
+    log "(no root: the private files of the app are not readable)"
+  fi
+  log "--- texts on the main screen"
+  for id in statusText statusDetail statusError; do log "$id: $(ui text $id 2>/dev/null | tr -d '\r')"; done
+  log "--- logcat (TYSC, libnode, linker, crashes; last 80 lines)"
+  adb logcat -d 2>/dev/null | grep -E "TYSC|tysc|libnode|AndroidRuntime|FATAL|linker|dlopen|UnsatisfiedLink|DEBUG" | tail -n 80 | tee -a "$RESULTS"
+  log "---- end of diagnostics"
+}
+# waits up to $1 seconds for the Dashboard; returns 0 = answers, 1 = no answer in time, 2 = the app wrote an error status
+wait_bridge() {
+  local end=$((SECONDS + $1)) code
+  while [ "$SECONDS" -lt "$end" ]; do
+    code="$(curl -s -m 3 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$WEB/api/state" 2>/dev/null)"
+    [ "$code" = "200" ] && return 0
+    if [ "$ROOTED" = "1" ] && adb shell "cat $APPDIR/run/status.json 2>/dev/null" | grep -q '"state":"error"'; then return 2; fi
+    sleep 2
+  done
+  return 1
+}
+
 finish() {
+  if [ "$FAILS" -gt 0 ] && [ "$DIAG_DONE" -eq 0 ]; then diag "final state"; fi
   step "logcat"
   adb logcat -d > "$OUT/logcat-full.txt" 2>/dev/null
   grep -E "TYSC|libnode|AndroidRuntime|FATAL" "$OUT/logcat-full.txt" > "$OUT/logcat-tysc.txt" 2>/dev/null || true
@@ -78,6 +119,9 @@ done
   echo "qemu:    $(adb shell getprop ro.kernel.qemu | tr -d '\r') (1 = this is an emulator)"
   echo "build:   $(adb shell getprop ro.build.fingerprint | tr -d '\r')"
 } | tee "$OUT/device.txt" | tee -a "$RESULTS"
+# the emulator image is a userdebug build: with root the script can read the private files of the app for its diagnostics
+if adb root >/dev/null 2>&1; then sleep 3; adb wait-for-device; fi
+if [ "$(adb shell id -u 2>/dev/null | tr -d '\r')" = "0" ]; then ROOTED=1; info "adb root: available (diagnostics can read the private files of the app)"; else info "adb root: not available"; fi
 adb logcat -c
 
 # ------------------------------------------------------------------------------------------------------------------ install
@@ -110,10 +154,16 @@ forward
 # ------------------------------------------------------------------------------------------------------------------ start
 step "start the Bridge with the touch UI"
 if tap btnToggle; then pass "tapped the Start button"; else fail "could not tap the Start button"; fi
-if smoke wait --timeout 120; then
+wait_bridge 100
+WB=$?
+if [ "$WB" -eq 0 ]; then
+  pass "the Bridge answers on the Dashboard port after the tap"
   smoke check --fresh
 else
-  fail "the Bridge did not answer after the tap (see logcat-tysc.txt)"
+  fail "the Bridge did not start (result $WB: 1 = no answer in time, 2 = the app wrote an error status)"
+  shot 02-not-running
+  diag "the Bridge did not start"
+  finish
 fi
 sleep 2
 shot 02-running
