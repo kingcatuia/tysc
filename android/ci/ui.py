@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Tiny UI driver for the emulator smoke test (adb + uiautomator): it taps or reads views of the app by resource id.
 
-  ui.py tap  ID [--wait SECONDS]   tap the view whose resource id ends with ":id/ID" (waits until it is on the screen)
-  ui.py text ID                    print the text of that view (exit code 1 when it is not on the screen)
-  ui.py has  ID                    exit code 0 when the view is on the screen
+  ui.py tap  ID [--wait SECONDS]   tap the view whose resource id ends with ":id/ID"; scrolls the screen to find it
+  ui.py text ID [--scroll]         print the text of that view (exit code 1 when it is not on the screen)
+  ui.py has  ID [--scroll]         exit code 0 when the view is on the screen
   ui.py dump FILE                  save the current view hierarchy (XML)
 
 Environment: ADB (default "adb").
@@ -53,12 +53,44 @@ def center(node):
     return (left + right) // 2, (top + bottom) // 2
 
 
-def wait_for(ident, seconds):
+def screen_size():
+    out = adb('shell', 'wm', 'size').stdout
+    found = re.findall(r'(\d+)x(\d+)', out)
+    if found:
+        return int(found[-1][0]), int(found[-1][1])
+    return 1080, 1920
+
+
+def swipe(direction):
+    """direction 'down' = reveal what is further down the page, 'up' = go back towards the top"""
+    w, h = screen_size()
+    x, high, low = w // 2, int(h * 0.30), int(h * 0.70)
+    start, stop = (low, high) if direction == 'down' else (high, low)
+    adb('shell', 'input', 'swipe', str(x), str(start), str(x), str(stop), '350')
+    time.sleep(0.5)
+
+
+def wait_for(ident, seconds, scroll=True):
+    """The view, or None. The hierarchy only lists views that are visible, so a view below the fold is found by scrolling."""
     end = time.time() + seconds
     while True:
         node = find(hierarchy(), ident)
         if node is not None:
             return node
+        if scroll:
+            for _ in range(3):  # back to the top of the page
+                swipe('up')
+            node = find(hierarchy(), ident)
+            if node is not None:
+                return node
+            for _ in range(10):  # then down, one screen at a time
+                node = find(hierarchy(), ident)
+                if node is not None:
+                    return node
+                swipe('down')
+            node = find(hierarchy(), ident)
+            if node is not None:
+                return node
         if time.time() >= end:
             return None
         time.sleep(1)
@@ -85,13 +117,14 @@ def main(argv):
         print(f'tapped {arg} at {pos[0]},{pos[1]} (text "{node.get("text", "")}")')
         return 0
     if cmd == 'text':
-        node = find(hierarchy(), arg)
+        node = wait_for(arg, 0, scroll=True) if '--scroll' in argv else find(hierarchy(), arg)
         if node is None:
             return 1
         print(node.get('text', ''))
         return 0
     if cmd == 'has':
-        return 0 if find(hierarchy(), arg) is not None else 1
+        node = wait_for(arg, 0, scroll=True) if '--scroll' in argv else find(hierarchy(), arg)
+        return 0 if node is not None else 1
     with open(arg, 'w', encoding='utf8') as fh:
         fh.write(hierarchy())
     return 0

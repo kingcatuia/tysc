@@ -10,6 +10,7 @@
 //   node smoke_bridge.mjs config-set    --channel NAME [--platform twitch]
 //   node smoke_bridge.mjs config-expect --channel NAME [--platform twitch]
 //   node smoke_bridge.mjs down          [--timeout 30]    wait until the Bridge no longer answers (WebSocket and Dashboard)
+//   node smoke_bridge.mjs probe-twitch  [--channel twitch] [--seconds 30]   LIVE: connect the Bridge to a public Twitch channel and report (informational)
 // Options: --host 127.0.0.1  --ws 19131  --web 8787  --token TOKEN
 //
 // Original Java mod: ijustseen. Bedrock port: King Cat Uia. License: MIT (see LICENSE / NOTICE).
@@ -281,10 +282,46 @@ async function cmdDown() {
   check('Bridge no longer answers (Dashboard and WebSocket)', gone, gone ? '' : `still answering after ${timeout / 1000} s`);
 }
 
+/** Live probe (informational): lets the Bridge itself connect to a public Twitch chat (anonymous, read-only) and reports what happened. */
+async function cmdProbeTwitch() {
+  const channel = opt.channel && opt.channel !== 'true' ? opt.channel : 'twitch';
+  const seconds = Number(opt.seconds ?? 30);
+  const cfg = await api('/api/config', { platforms: { twitch: { channel, enabled: true } } });
+  check('the Dashboard API accepts the Twitch channel', cfg.status === 200, `HTTP ${cfg.status}`);
+  const feed = await openFeed();
+  const t0 = Date.now();
+  const started = await api('/api/start', { platforms: ['twitch'] });
+  info(`start request: HTTP ${started.status}, started=${JSON.stringify(started.json?.started)} skipped=${JSON.stringify(started.json?.skipped)}`);
+  /** @type {string[]} */
+  const seen = [];
+  let last = '';
+  while (Date.now() - t0 < seconds * 1000) {
+    const st = (await api('/api/state').catch(() => ({ json: null }))).json?.platforms?.twitch;
+    const key = `${st?.state ?? '?'}${st?.code ? ` (${st.code})` : ''}${st?.detail ? ` - ${st.detail}` : ''}`;
+    if (key !== last) {
+      seen.push(key);
+      info(`Twitch after ${Math.round((Date.now() - t0) / 1000)} s: ${key}`);
+      last = key;
+    }
+    await sleep(1000);
+  }
+  const chat = feed.events.filter((e) => e.event === 'message').length;
+  info(`Twitch chat messages received in ${seconds} s: ${chat}`);
+  const stopped = await api('/api/stop', { platforms: ['twitch'] });
+  info(`stop request: HTTP ${stopped.status}, stopped=${JSON.stringify(stopped.json?.stopped)}`);
+  await sleep(1500);
+  const after = (await api('/api/state')).json?.platforms?.twitch?.state;
+  info(`Twitch state after the stop request: ${after}`);
+  await api('/api/config', { platforms: { twitch: { enabled: false } } });
+  feed.close();
+  const connected = seen.some((x) => x.startsWith('connected'));
+  info(`live probe result: ${connected ? 'Twitch reached the connected state from this device (DNS + TLS + WebSocket client work)' : `Twitch did NOT reach the connected state: ${seen.join(' -> ')}`}`);
+}
+
 /** @type {Record<string, () => Promise<unknown>>} */
-const commands = { wait: cmdWait, check: cmdCheck, say: cmdSay, 'config-set': cmdConfigSet, 'config-expect': cmdConfigExpect, down: cmdDown };
+const commands = { wait: cmdWait, check: cmdCheck, say: cmdSay, 'config-set': cmdConfigSet, 'config-expect': cmdConfigExpect, down: cmdDown, 'probe-twitch': cmdProbeTwitch };
 if (!commands[cmd]) {
-  console.error('usage: smoke_bridge.mjs wait|check|say|config-set|config-expect|down [--host H] [--ws PORT] [--web PORT] [--token T]');
+  console.error('usage: smoke_bridge.mjs wait|check|say|config-set|config-expect|down|probe-twitch [--host H] [--ws PORT] [--web PORT] [--token T]');
   process.exit(2);
 }
 try {

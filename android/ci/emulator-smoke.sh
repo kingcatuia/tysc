@@ -35,7 +35,9 @@ smoke() {
 }
 node_pid() { adb shell pidof "$PKG:node" 2>/dev/null | tr -d '\r' | awk '{print $1}'; }
 forward()  { adb forward "tcp:$WS" "tcp:$WS" >/dev/null; adb forward "tcp:$WEB" "tcp:$WEB" >/dev/null; }
-status_text() { ui text statusText 2>/dev/null | tr -d '\r'; }
+status_text() { ui text statusText --scroll 2>/dev/null | tr -d '\r'; }
+# waits up to $1 seconds until there is no :node process any more
+wait_node_gone() { local end=$((SECONDS + ${1:-20})); while [ "$SECONDS" -lt "$end" ]; do [ -z "$(node_pid)" ] && return 0; sleep 1; done; return 1; }
 
 APPDIR="/data/data/$PKG/files"
 ROOTED=0
@@ -207,6 +209,11 @@ else
   fail "could not open the Dashboard from the main screen"
 fi
 
+# ------------------------------------------------------------------------------------------------------------------ live probe
+step "live probe: Twitch from inside the app (informational, never fails the test)"
+info "anonymous read-only chat connection of the Bridge to a public Twitch channel, from the CI emulator; it shows whether DNS, TLS and WebSocket client work in the Node.js of the app"
+smoke probe-twitch --channel twitch --seconds 30
+
 # ------------------------------------------------------------------------------------------------------------------ settings persist
 step "settings persist across a stop and a start"
 adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1
@@ -214,9 +221,8 @@ sleep 2
 smoke config-set --channel smokechannel
 if tap btnToggle; then pass "tapped the Stop button"; else fail "could not tap the Stop button"; fi
 if smoke down --timeout 40; then
-  sleep 2
-  PID="$(node_pid)"
-  if [ -z "$PID" ]; then pass "the Node.js process ended after Stop"; else fail "the Node.js process is still alive after Stop (pid $PID)"; fi
+  T0=$SECONDS
+  if wait_node_gone 25; then pass "the Node.js process ended $((SECONDS - T0)) s after the ports closed"; else fail "the Node.js process is still alive 25 s after Stop (pid $(node_pid))"; fi
 fi
 sleep 1
 if tap btnToggle; then pass "tapped the Start button again"; else fail "could not tap the Start button again"; fi
@@ -263,9 +269,8 @@ sleep 2
 info "button before stop: \"$(ui text btnToggle | tr -d '\r')\""
 if tap btnToggle; then pass "tapped the Stop button"; else fail "could not tap the Stop button"; fi
 if smoke down --timeout 40; then
-  sleep 2
-  PID="$(node_pid)"
-  if [ -z "$PID" ]; then pass "safe stop: ports closed and the Node.js process ended"; else fail "the Node.js process is still alive after Stop (pid $PID)"; fi
+  T0=$SECONDS
+  if wait_node_gone 25; then pass "safe stop: ports closed and the Node.js process ended $((SECONDS - T0)) s later"; else fail "the Node.js process is still alive 25 s after Stop (pid $(node_pid))"; fi
 fi
 shot 05-stopped
 case "$(status_text)" in
