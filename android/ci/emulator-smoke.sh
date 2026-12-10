@@ -209,6 +209,25 @@ else
   fail "could not open the Dashboard from the main screen"
 fi
 
+# ------------------------------------------------------------------------------------------------------------------ licences
+step "Open-source licences screen (the licence texts that must travel with the app)"
+if tap btnLicenses; then
+  sleep 2
+  shot 04-licenses
+  ui dump "$OUT/ui-licenses.xml"
+  if grep -q "licences and notices" "$OUT/ui-licenses.xml" && grep -q "Original Mod Author: ijustseen" "$OUT/ui-licenses.xml"; then
+    pass "the licence screen opens and shows the credits (Original Mod Author: ijustseen / Bedrock Port Developer: King Cat Uia)"
+  elif grep -q 'text="Close"' "$OUT/ui-licenses.xml"; then
+    info "the licence dialog is open but its long text is not exposed to uiautomator (the text itself is checked inside the APK by the build job)"
+  else
+    fail "the licence screen did not open"
+  fi
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+else
+  fail "could not open the licences screen from the main screen"
+fi
+
 # ------------------------------------------------------------------------------------------------------------------ live probe
 step "live probe: Twitch from inside the app (informational, never fails the test)"
 info "anonymous read-only chat connection of the Bridge to a public Twitch channel, from the CI emulator; it shows whether DNS, TLS and WebSocket client work in the Node.js of the app"

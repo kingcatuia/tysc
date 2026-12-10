@@ -70,7 +70,9 @@
     <string name="runtime_fmt">Embedded Node.js %1$s (%2$s)</string>
     <string name="credits_original">Original Mod Author: ijustseen</string>
     <string name="credits_port">Bedrock Port Developer: King Cat Uia</string>
-    <string name="license_note">MIT license. The original mod and its credits are listed in the NOTICE file of the project.</string>
+    <string name="license_note">MIT license. The app contains Node.js (nodejs-mobile) and the ws library. The original mod and its credits are listed in the NOTICE file of the project.</string>
+    <string name="btn_licenses">Open-source licences</string>
+    <string name="licenses_missing">The licence text is missing from this build.</string>
 
     <string name="settings_title">Settings</string>
     <string name="set_language">Language</string>

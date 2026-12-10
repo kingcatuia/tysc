@@ -80,6 +80,7 @@ android {
     sourceSets {
         main {
             assets.srcDir(layout.buildDirectory.dir('generated/node-assets'))
+            assets.srcDir(layout.buildDirectory.dir('generated/license-assets'))
         }
     }
 }
@@ -108,6 +109,37 @@ def packNodeProject = tasks.register('packNodeProject', Zip) {
     }
 }
 
+// The licence texts that must travel with the app: shown by the app ("Open-source licences") and stored as assets/licenses.txt.
+def packLicenses = tasks.register('packLicenses') {
+    group = 'tysc'
+    description = 'Builds assets/licenses.txt: NOTICE, the project licence, the original licence, ws and Node.js (nodejs-mobile)'
+    def repoRoot = new File(rootDir, '..')
+    def parts = [
+        ['NOTICE', new File(repoRoot, 'NOTICE')],
+        ['LICENSE (this project, MIT)', new File(repoRoot, 'LICENSE')],
+        ['LICENSE-ORIGINAL-UPSTREAM.txt (original mod "Take Your Stream Chat" by ijustseen)', new File(repoRoot, 'LICENSE-ORIGINAL-UPSTREAM.txt')],
+        ['ws - WebSocket library (MIT)', new File(bridgeDir, 'node_modules/ws/LICENSE')],
+        ['Node.js 18.20.4 for Android (nodejs-mobile; the licence file of its source tag v18.20.4, unchanged)', new File(rootDir, 'licenses/NODEJS-LICENSE.txt')],
+    ]
+    def outFile = layout.buildDirectory.file('generated/license-assets/licenses.txt').get().asFile
+    inputs.files(parts.collect { it[1] })
+    outputs.file(outFile)
+    doLast {
+        def sb = new StringBuilder()
+        sb << 'Take Your Stream Chat Bridge - licences and notices\n'
+        sb << 'Original Mod Author: ijustseen\nBedrock Port Developer: King Cat Uia\n'
+        sb << '(Vietnamese: Tác giả bản gốc: ijustseen - Người thực hiện bản port Bedrock: King Cat Uia)\n\n'
+        sb << 'This app runs the Bridge with an embedded Node.js and contains the software below.\n'
+        parts.eachWithIndex { part, i ->
+            if (!part[1].isFile()) throw new GradleException("Missing licence file: ${part[1]}")
+            sb << '\n' << ('=' * 78) << '\n' << "${i + 1}/${parts.size()}  ${part[0]}\n" << ('=' * 78) << '\n\n'
+            sb << part[1].getText('UTF-8').replace('\r\n', '\n').trim() << '\n'
+        }
+        outFile.parentFile.mkdirs()
+        outFile.setText(sb.toString(), 'UTF-8')
+    }
+}
+
 // libnode.so (nodejs-mobile, Node.js 18 for Android) is not stored in the repository: the CI downloads it (android/README.md).
 def verifyNodeLibs = tasks.register('verifyNodeLibs') {
     group = 'tysc'
@@ -122,5 +154,5 @@ def verifyNodeLibs = tasks.register('verifyNodeLibs') {
 }
 
 tasks.named('preBuild') {
-    dependsOn packNodeProject, verifyNodeLibs
+    dependsOn packNodeProject, packLicenses, verifyNodeLibs
 }

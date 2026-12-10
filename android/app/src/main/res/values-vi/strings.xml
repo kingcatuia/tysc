@@ -69,7 +69,9 @@
     <string name="runtime_fmt">Node.js tích hợp %1$s (%2$s)</string>
     <string name="credits_original">Tác giả bản gốc: ijustseen</string>
     <string name="credits_port">Người thực hiện bản port Bedrock: King Cat Uia</string>
-    <string name="license_note">Giấy phép MIT. Mod gốc và phần ghi công nằm trong tệp NOTICE của dự án.</string>
+    <string name="license_note">Giấy phép MIT. Ứng dụng có chứa Node.js (nodejs-mobile) và thư viện ws. Mod gốc và phần ghi công nằm trong tệp NOTICE của dự án.</string>
+    <string name="btn_licenses">Giấy phép mã nguồn mở</string>
+    <string name="licenses_missing">Bản dựng này không có văn bản giấy phép.</string>
 
     <string name="settings_title">Cài đặt</string>
     <string name="set_language">Ngôn ngữ</string>

@@ -324,9 +324,17 @@
             style="@style/Muted"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
             android:layout_marginTop="6dp"
             android:gravity="center_horizontal"
             android:text="@string/license_note" />
+
+        <Button
+            android:id="@+id/btnLicenses"
+            style="@style/Btn.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/btn_licenses" />
     </LinearLayout>
 </ScrollView>

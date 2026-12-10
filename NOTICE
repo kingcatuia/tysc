@@ -28,7 +28,7 @@ file in the original GitHub repository is "CC0 1.0 Universal". The two statement
 permissive. The text of the repository's LICENSE file is kept, unchanged, in
 LICENSE-ORIGINAL-UPSTREAM.txt. This port is released under the MIT licence (see LICENSE). The
 original author is credited here, in README.md, in README_VI.md, in the Bridge console and
-dashboard, and in the add-on's "About / Credits" screen.
+dashboard, in the Android app (main screen and licence screen) and in the add-on's "About / Credits" screen.
 
 ----------------------------------------------------------------------------------------------------
 3. What comes from the original and what is new
@@ -47,7 +47,14 @@ dashboard, and in the add-on's "About / Credits" screen.
 ----------------------------------------------------------------------------------------------------
 * "ws" (WebSocket library for Node.js), MIT licence, copyright the ws contributors. It is bundled
   in the Bridge download (node_modules/ws, together with its own LICENSE file).
-* Node.js is NOT bundled. Install it from https://nodejs.org.
+* Node.js is NOT bundled in the Bridge zip: install it from https://nodejs.org (or use the Android app).
+* The Android app (TakeYourStreamChatBridge.apk) DOES contain Node.js 18.20.4 for Android ("nodejs-mobile",
+  https://github.com/nodejs-mobile/nodejs-mobile, built from its tag v18.20.4). Its licence is the MIT-style
+  licence of Node.js together with the licences of the third-party components that Node.js itself bundles.
+  The complete licence file of that tag is kept unchanged in android/licenses/NODEJS-LICENSE.txt, is added to the
+  APK as assets/licenses.txt and is shown inside the app under "Open-source licences".
+* The Android app is signed with a public development key that is stored in the repository (see android/README.md).
+  It keeps updates installable; it is not a secret and it does not prove who built a file.
 * The Bridge talks to: Twitch chat (public IRC, anonymous and read-only), YouTube (youtube.com),
   Kick (kick.com and its Pusher WebSocket), TikTok (tiktok.com and its WebCast WebSocket), the 7TV
   public emote API (7tv.io) and the public image servers of those platforms. The YouTube, Kick and

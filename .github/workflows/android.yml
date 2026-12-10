@@ -114,8 +114,22 @@ jobs:
           done
       - name: Build the APK
         working-directory: android
+        env:
+          # Optional private signing key (repository secrets, see android/README.md). Without them the public development key is used.
+          TYSC_KEYSTORE_B64: ${{ secrets.TYSC_KEYSTORE_B64 }}
+          TYSC_KEYSTORE_PASSWORD: ${{ secrets.TYSC_KEYSTORE_PASSWORD }}
+          TYSC_KEY_ALIAS: ${{ secrets.TYSC_KEY_ALIAS }}
+          TYSC_KEY_PASSWORD: ${{ secrets.TYSC_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
+          if [ -n "${TYSC_KEYSTORE_B64:-}" ]; then
+            echo "$TYSC_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export TYSC_KEYSTORE="$RUNNER_TEMP/release.keystore"
+            echo "Signing with the private key from the repository secrets."
+          else
+            unset TYSC_KEYSTORE_PASSWORD TYSC_KEY_ALIAS TYSC_KEY_PASSWORD
+            echo "Signing with the public development key of the repository."
+          fi
           ./gradlew --no-daemon --stacktrace assembleRelease -Ptysc.abis=${{ matrix.abis }} -Ptysc.versionCode=${{ github.run_number }}
       - name: Collect and inspect the APK
         run: |
@@ -144,6 +158,13 @@ jobs:
             done
           done
           unzip -l "$APK" | grep -q "assets/node-project.zip" || { echo "::error::the APK has no assets/node-project.zip"; exit 1; }
+          # the licence texts that must travel with the app (shown in the app under "Open-source licences")
+          unzip -p "$APK" assets/licenses.txt > out/licenses-in-apk.txt || { echo "::error::the APK has no assets/licenses.txt"; exit 1; }
+          for needle in "Original Mod Author: ijustseen" "Bedrock Port Developer: King Cat Uia" "Node.js is licensed for use as follows" "Permission is hereby granted"; do
+            grep -q "$needle" out/licenses-in-apk.txt || { echo "::error::assets/licenses.txt does not contain: $needle"; exit 1; }
+          done
+          echo "assets/licenses.txt: $(wc -c < out/licenses-in-apk.txt) bytes, checked"
+          rm -f out/licenses-in-apk.txt
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
@@ -217,6 +238,8 @@ jobs:
           set -euo pipefail
           cp dist/TakeYourStreamChatBridge.zip release/
           cd release
+          # the signing certificate (apksigner output of the build job), used by the release notes
+          grep -m1 "certificate SHA-256 digest" apk-report.txt | sed 's/.*: *//' > ../cert-sha256.txt || true
           rm -f apk-report.txt
           sha256sum TakeYourStreamChatBridge.apk TakeYourStreamChatBridge.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt
@@ -229,6 +252,13 @@ jobs:
           EMULATOR_RESULT: ${{ needs.emulator.result }}
         run: |
           set -euo pipefail
+          DEV_CERT=ccfe47ce60bfe88bf6a91c4eb1a628293c1c4313dd422e9282965b25767e9bb5
+          CERT=$(tr -d ' \r\n' < cert-sha256.txt 2>/dev/null || true)
+          if [ "$CERT" = "$DEV_CERT" ]; then
+            SIGN_NOTE="The APK is signed with the public development key of this repository (certificate SHA-256 $DEV_CERT; see android/README.md). It keeps updates installable; it is not a secret and not a guarantee of origin."
+          else
+            SIGN_NOTE="The APK is signed with the release key of the project owner (certificate SHA-256 ${CERT:-unknown})."
+          fi
           cat > notes.md <<EOF
           **Take Your Stream Chat: Bedrock Edition - Bridge** (Android app and desktop / Termux Bridge)
 
@@ -243,7 +273,7 @@ jobs:
           - The Bridge test suite ran on Node.js 18.20.4 and 22 in GitHub Actions.
           - The APK was installed and driven through its touch UI on Android EMULATORS (API 29 and API 34, x86_64) with a simulated Minecraft client. Result of that job: ${EMULATOR_RESULT}.
           - **Not tested** on a physical Android phone, with a real Minecraft client, or against live chat platforms (Twitch / YouTube / Kick / TikTok).
-          - The APK is signed with the public development key of this repository (see android/README.md). It keeps updates installable; it is not a secret and not a guarantee of origin.
+          - $SIGN_NOTE
 
           The Minecraft add-on is **not** part of this release and is not hosted on GitHub Releases.
           EOF
@@ -252,5 +282,5 @@ jobs:
             gh release upload "$GITHUB_REF_NAME" release/TakeYourStreamChatBridge.apk release/TakeYourStreamChatBridge.zip release/SHA256SUMS.txt --clobber
           else
             gh release create "$GITHUB_REF_NAME" release/TakeYourStreamChatBridge.apk release/TakeYourStreamChatBridge.zip release/SHA256SUMS.txt \
-              --title "Take Your Stream Chat Bridge $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+              --title "Take Your Stream Chat Bridge" --notes-file notes.md --verify-tag
           fi

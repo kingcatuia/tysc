@@ -2,12 +2,14 @@ package io.github.kingcatuia.tysc;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -16,8 +18,12 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -124,6 +130,7 @@ public class MainActivity extends Activity {
         btnDashboard.setOnClickListener(v -> startActivity(new Intent(this, DashboardActivity.class)));
         btnBrowser.setOnClickListener(v -> openBrowser());
         findViewById(R.id.btnBattery).setOnClickListener(v -> openBatterySettings());
+        findViewById(R.id.btnLicenses).setOnClickListener(v -> showLicenses());
         btnConsole.setOnClickListener(v -> {
             consoleShown = !consoleShown;
             consoleText.setVisibility(consoleShown ? View.VISIBLE : View.GONE);
@@ -446,6 +453,31 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             Toast.makeText(this, R.string.err_no_browser, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /** Licences and notices of the app and of the software inside it: assets/licenses.txt, made by the build (packLicenses). */
+    private void showLicenses() {
+        String text;
+        try (InputStream in = getAssets().open("licenses.txt")) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream(160 * 1024);
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            text = new String(out.toByteArray(), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.licenses_missing, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        TextView body = new TextView(this);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        body.setPadding(pad, pad, pad, pad);
+        body.setTypeface(Typeface.MONOSPACE);
+        body.setTextSize(11);
+        body.setTextColor(getColor(R.color.text));
+        body.setText(text);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(body);
+        new AlertDialog.Builder(this).setTitle(R.string.btn_licenses).setView(scroll).setPositiveButton(R.string.btn_close, null).show();
     }
 
     private void openBatterySettings() {
