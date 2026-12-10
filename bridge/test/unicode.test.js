@@ -13,8 +13,9 @@ test('the tables describe the same characters as \\p{L}, \\p{N} and \\p{M}', { s
     const table = new RegExp(`^[${uclass([name], false)}]$`, 'u');
     let missing = 0;
     let extra = 0;
-    for (let cp = 0; cp <= 0x10ffff; cp++) {
-      if (cp >= 0xd800 && cp <= 0xdfff) continue;
+    // planes 0-3 and the tags / variation selectors of plane 14 hold every letter, number and mark; the other planes hold none
+    for (let cp = 0; cp <= 0xe01ef; cp++) {
+      if ((cp >= 0xd800 && cp <= 0xdfff) || (cp >= 0x40000 && cp < 0xe0000)) continue;
       const ch = String.fromCodePoint(cp);
       const a = native.test(ch);
       const b = table.test(ch);
