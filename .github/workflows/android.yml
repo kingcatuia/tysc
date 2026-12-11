@@ -5,7 +5,8 @@ name: Android APK and Bridge
 #   build        : builds the Android app. "phone" = arm64-v8a + armeabi-v7a (the APK people install); "emulator" = x86_64 (only used by the test below).
 #   emulator     : installs the x86_64 build on an Android EMULATOR, drives it through its touch UI and checks the Bridge from outside with a
 #                  simulated Minecraft client. This is simulation evidence: no physical phone, no real Minecraft, no live chat platform.
-#   release      : on a tag "v*" it attaches the APK and the Bridge zip to a GitHub Release.
+#   release      : on a tag "v*" it attaches the APK and the Bridge zip to a GitHub Release. It creates the release itself, or - when the
+#                  tag/release was made by hand on the GitHub web page - attaches the files to that release and writes the notes if empty.
 # The Minecraft add-on is not built, stored or published by this workflow and is never attached to a Release.
 #
 # Original Java mod: ijustseen. Bedrock port: King Cat Uia. License: MIT (see LICENSE / NOTICE).
@@ -279,7 +280,13 @@ jobs:
           EOF
           sed -i 's/^          //' notes.md
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # a release for this tag already exists (for example made by hand on the GitHub web page): attach the files to it
             gh release upload "$GITHUB_REF_NAME" release/TakeYourStreamChatBridge.apk release/TakeYourStreamChatBridge.zip release/SHA256SUMS.txt --clobber
+            # ... and write the notes (what has and has not been tested) when the description was left empty; never overwrite text someone wrote
+            BODY=$(gh release view "$GITHUB_REF_NAME" --json body --jq '.body // ""')
+            if [ -z "$(printf '%s' "$BODY" | tr -d ' \r\n')" ]; then
+              gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+            fi
           else
             gh release create "$GITHUB_REF_NAME" release/TakeYourStreamChatBridge.apk release/TakeYourStreamChatBridge.zip release/SHA256SUMS.txt \
               --title "Take Your Stream Chat Bridge" --notes-file notes.md --verify-tag

@@ -100,6 +100,8 @@ No storage, location, camera, microphone or contacts. Cleartext HTTP is allowed 
 | `emulator` (matrix API 34 and 29) | Installs the x86_64 test APK on an Android emulator and runs `android/ci/emulator-smoke.sh` ([section 6](#6-tests-and-what-they-prove)). |
 | `release` | Only on a tag `v*`, only when `build` and `emulator` succeeded: attaches `TakeYourStreamChatBridge.apk`, `TakeYourStreamChatBridge.zip` (the PC / Termux Bridge) and `SHA256SUMS.txt`. A guard refuses to attach `.mcaddon` / `.mcpack`: **the Minecraft add-on is never distributed through GitHub Releases or Actions.** |
 
+**Publishing a release.** Make a tag `v1.0.0` (any `v*`) on the commit to publish. Either push it with git (`git tag v1.0.0 && git push origin v1.0.0`) or make it on the GitHub web page: *Releases -> Draft a new release -> Choose a tag -> type `v1.0.0` -> Create new tag on publish -> Target: `main` -> Publish release*. The run for that tag builds and tests everything again; when it succeeds, the `release` job creates the release or - when you made it by hand - attaches the three files to it and writes the notes if the description is empty (text you wrote is never overwritten). The links `https://github.com/kingcatuia/tysc/releases/latest/download/<file>` work only after that job has finished (about 25 minutes). If a job fails for a reason unrelated to the code (an emulator that did not start, a network error), open the run and use *Re-run failed jobs*.
+
 ### 3.2 Locally
 
 Needs: Android SDK (platform 35), NDK `27.3.13750724`, CMake `3.31.5`, JDK 17, Node.js 18+ and npm.
