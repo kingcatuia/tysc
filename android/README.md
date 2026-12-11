@@ -170,7 +170,7 @@ Interface strings: 111 keys in English and Vietnamese (`values/strings.xml`, `va
 
 **Simulated / emulator evidence - not a physical device.** The `emulator` job uses `x86_64` Google-APIs emulator images (API 34 and API 29) on a GitHub Actions runner. The test APK has the same Java code and the same JavaScript as the phone APK; it differs in the native libraries (x86_64 instead of ARM) and in nothing else.
 
-`android/ci/emulator-smoke.sh` (62 checks per emulator, all passed in the last full run on both emulators) does, in order:
+`android/ci/emulator-smoke.sh` (63 checks per emulator; all 63 passed on both emulators in the last full run) does, in order:
 
 1. installs the APK, launches `MainActivity`, taps **Start Bridge** through the real touch UI (uiautomator);
 2. waits for the Dashboard port, then checks the Bridge **from outside** with `smoke_bridge.mjs`: web page served, `/api/state` (four platforms, Twitch the only one enabled by default, TikTok gifts and follows off), WebSocket server listening, SSE feed;

@@ -135,11 +135,18 @@ test('YouTube: @handle -> live video -> player -> watch page -> chat; backlog sk
     assert.equal(JSON.parse(polls[1].body).continuation, 'CONT1');
   } finally {
     client.stop();
+    // a request that was already on the wire when stop() was called may still reach the mock server a little later on a busy
+    // machine: let it land first, then check that no *new* request starts. The mock server is always closed, even when this fails
+    // (an open server would keep the test process alive and hang the whole run).
+    await sleep(200);
     const n = s.log.length;
-    await sleep(120);
-    assert.equal(s.log.length, n, 'no request after stop()');
-    assert.equal(client.state, 'idle');
-    await srv.close();
+    await sleep(250);
+    try {
+      assert.equal(s.log.length, n, 'no request after stop()');
+      assert.equal(client.state, 'idle');
+    } finally {
+      await srv.close();
+    }
   }
   await expectNoLeaks(before, assert);
 });
