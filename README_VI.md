@@ -1,136 +1,313 @@
-# Take Your Stream Chat: Bedrock Edition
+Take Your Stream Chat Link: Bedrock Edition
 
-**Tác giả bản gốc: ijustseen**
-**Người thực hiện bản port Bedrock: King Cat Uia**
+Tác giả bản gốc: ijustseen
+Người thực hiện bản port Bedrock: King Cat Uia
 
-Đưa chat livestream của bạn - **Twitch, YouTube, Kick và TikTok** - vào Minecraft Bedrock Edition, dưới dạng bình luận 3D bay lơ lửng và/hoặc chat HUD.
-Đây là bản port cộng đồng, không chính thức, của mod Java *Take Your Stream Chat* (NeoForge, phiên bản 2.1.1) của ijustseen, kèm **Take Your Stream Chat Bridge**: ứng dụng nhỏ lấy chat rồi chuyển vào game.
+Đưa chat livestream của bạn - Twitch, YouTube, Kick và TikTok - vào Minecraft Bedrock Edition, dưới dạng bình luận 3D bay lơ lửng và/hoặc chat HUD.
 
-**English: [README.md](README.md)** - kho mã nguồn: <https://github.com/kingcatuia/tysc>
+Đây là bản port cộng đồng, không chính thức, của mod Java Take Your Stream Chat (NeoForge, phiên bản 2.1.1) của ijustseen, kèm Take Your Stream Chat Bridge: ứng dụng nhỏ lấy chat rồi chuyển vào game.
 
-> ### Tình trạng thực tế - hãy đọc trước
-> * Add-on Minecraft **chưa được kiểm thử trong Minecraft thật**. Nó mới chỉ được kiểm tra trên bản *mô phỏng* của Script API (68 bài test tự động) và kiểm tra kiểu dữ liệu với bộ định nghĩa API thật.
-> * Bridge đã được kiểm thử ngoại tuyến (93 bài test tự động). Dưới dạng **ứng dụng Android (APK)**, nó đã được cài và điều khiển trên **máy ảo** Android với một Minecraft **giả lập** - **chưa** chạy trên **điện thoại thật**, **chưa** kết nối Minecraft thật và **chưa** thử với chat YouTube / Kick / TikTok đang phát trực tiếp. Với Twitch chỉ mới thử kết nối tới máy chủ chat, chưa nhận được tin nhắn chat thật nào.
-> * Chi tiết, những gì đã và chưa kiểm tra, cùng bảng tính năng: [Kiểm thử và tình trạng thực tế](#kiem-thu) và [Đối chiếu tính năng](#doi-chieu).
+English: "README tiếng Anh" (https://github.com/kingcatuia/tysc/blob/main/README.md) - kho mã nguồn: "https://github.com/kingcatuia/tysc" (https://github.com/kingcatuia/tysc)
 
-## Mục lục
+«Tình trạng thực tế - hãy đọc trước
 
-1. [Đây là gì?](#gioi-thieu)
-2. [Tải về](#tai-ve)
-3. [Nên dùng bản Bridge nào?](#chon-bridge)
-4. [Bắt đầu nhanh - điện thoại Android (APK)](#android-apk)
-5. [Bắt đầu nhanh - Windows, macOS, Linux](#pc)
-6. [Termux (phương án dự phòng trên Android)](#termux)
-7. [Kết nối Minecraft với Bridge](#ket-noi)
-8. [Add-on Minecraft](#addon)
-9. [Cấu hình Bridge](#cau-hinh)
-10. [Dùng trong game](#trong-game)
-11. [Đối chiếu tính năng với mod Java](#doi-chieu)
-12. [Kiểm thử và tình trạng thực tế](#kiem-thu)
-13. [Giới hạn đã biết](#gioi-han)
-14. [Khắc phục sự cố](#su-co)
-15. [Build và test từ mã nguồn](#build)
-16. [Riêng tư và an toàn](#rieng-tu)
-17. [Ghi công và giấy phép](#ghi-cong)
+* Add-on Minecraft chưa được kiểm thử trong Minecraft thật. Nó mới chỉ được kiểm tra trên bản mô phỏng của Script API (68 bài test tự động) và kiểm tra kiểu dữ liệu với bộ định nghĩa API thật.
+* Bridge đã được kiểm thử ngoại tuyến (93 bài test tự động). Dưới dạng ứng dụng Android (APK), nó đã được cài và điều khiển trên máy ảo Android với một Minecraft giả lập - chưa chạy trên điện thoại thật, chưa kết nối Minecraft thật và chưa thử với chat YouTube / Kick / TikTok đang phát trực tiếp. Với Twitch chỉ mới thử kết nối tới máy chủ chat, chưa nhận được tin nhắn chat thật nào.
+* Chi tiết, những gì đã và chưa kiểm tra, cùng bảng tính năng: "Kiểm thử và tình trạng thực tế" (#kiem-thu) và "Đối chiếu tính năng" (#doi-chieu).»
+
+Mục lục
+
+1. "Đây là gì?" (#gioi-thieu)
+2. "Tải về" (#tai-ve)
+3. "Nên dùng bản Bridge nào?" (#chon-bridge)
+4. "Bắt đầu nhanh - điện thoại Android (APK)" (#android-apk)
+5. "Bắt đầu nhanh - Windows, macOS, Linux" (#pc)
+6. "Termux (phương án dự phòng trên Android)" (#termux)
+7. "Kết nối Minecraft với Bridge" (#ket-noi)
+8. "Add-on Minecraft" (#addon)
+9. "Cấu hình Bridge" (#cau-hinh)
+10. "Dùng trong game" (#trong-game)
+11. "Đối chiếu tính năng với mod Java" (#doi-chieu)
+12. "Kiểm thử và tình trạng thực tế" (#kiem-thu)
+13. "Giới hạn đã biết" (#gioi-han)
+14. "Khắc phục sự cố" (#su-co)
+15. "Build và test từ mã nguồn" (#build)
+16. "Riêng tư và an toàn" (#rieng-tu)
+17. "Ghi công và giấy phép" (#ghi-cong)
 
 ---
 
 <a id="gioi-thieu"></a>
-## Đây là gì?
 
-| Thành phần | Là gì | Lấy ở đâu |
-|---|---|---|
-| **Take Your Stream Chat: Bedrock Edition** (*add-on*) | Behavior Pack + Resource Pack dùng Script API: bình luận 3D nổi, chat HUD, menu cảm ứng, bộ lọc, lịch sử, âm thanh. | **Không có trên GitHub Releases.** Hãy lấy ở kênh mà King Cat Uia chia sẻ ([chi tiết](#addon)). |
-| **Take Your Stream Chat Bridge** (*Bridge*) | Ứng dụng kết nối Twitch / YouTube / Kick / TikTok, lọc và giới hạn tốc độ chat rồi gửi vào Minecraft. Có **Dashboard** web (cài đặt nền tảng, bật / tắt, xem trước chat trực tiếp kèm ảnh emote, tin nhắn thử, nhật ký; tiếng Việt và tiếng Anh). | **[Releases](https://github.com/kingcatuia/tysc/releases/latest) của kho này**: ứng dụng Android (APK) hoặc tệp ZIP cho máy tính / Termux. |
+Đây là gì?
 
-**Vì sao cần Bridge?** Add-on Minecraft không được phép mở kết nối mạng, nên tự nó không thể đọc Twitch hay YouTube. Tuy vậy Minecraft có thể kết nối tới một máy chủ WebSocket bằng lệnh `/connect`. Bridge chính là máy chủ đó:
+Thành phần| Là gì| Lấy ở đâu
+Take Your Stream Chat Link: Bedrock Edition (add-on)| Behavior Pack + Resource Pack dùng Script API: bình luận 3D nổi, chat HUD, menu cảm ứng, bộ lọc, lịch sử, âm thanh.| Không có trên GitHub Releases. Hãy lấy ở kênh mà King Cat Uia chia sẻ ("chi tiết" (#addon)).
+Take Your Stream Chat Bridge (Bridge)| Ứng dụng kết nối Twitch / YouTube / Kick / TikTok, lọc và giới hạn tốc độ chat rồi gửi vào Minecraft. Có Dashboard web (cài đặt nền tảng, bật / tắt, xem trước chat trực tiếp kèm ảnh emote, tin nhắn thử, nhật ký; tiếng Việt và tiếng Anh).| "Releases" (https://github.com/kingcatuia/tysc/releases/latest) của kho này: ứng dụng Android (APK) hoặc tệp ZIP cho máy tính / Termux.
 
-```
+Vì sao cần Bridge? Add-on Minecraft không được phép mở kết nối mạng, nên tự nó không thể đọc Twitch hay YouTube. Tuy vậy Minecraft có thể kết nối tới một máy chủ WebSocket bằng lệnh "/connect". Bridge chính là máy chủ đó:
+
  Twitch  ─┐
  YouTube ─┤                        /connect ws://<địa chỉ>:19131        ┌──────────────────────────┐
  Kick    ─┼─►  Bridge  ───────────────────────────────────────────────► │ Minecraft Bedrock        │
  TikTok  ─┘   (ứng dụng Android,   gửi "scriptevent tysc:msg {...}"     │  + add-on (chat 3D)      │
               máy tính hoặc Termux)                                      └──────────────────────────┘
               Dashboard: http://127.0.0.1:8787
-```
 
-Bridge chỉ **đọc** chat công khai (không đăng nhập, không tài khoản, không khóa API). Quà tặng (gift) và lượt theo dõi (follow) của TikTok là hai công tắc riêng và **tắt mặc định**.
+Bridge chỉ đọc chat công khai (không đăng nhập, không tài khoản, không khóa API). Quà tặng (gift) và lượt theo dõi (follow) của TikTok là hai công tắc riêng và tắt mặc định.
 
 ---
 
 <a id="tai-ve"></a>
-## Tải về
 
-| Thứ cần tải | Tệp | Liên kết trực tiếp |
-|---|---|---|
-| **Bridge cho Android** (khuyên dùng trên điện thoại, máy tính bảng) | `TakeYourStreamChatBridge.apk` | <https://github.com/kingcatuia/tysc/releases/latest/download/TakeYourStreamChatBridge.apk> |
-| **Bridge cho Windows / macOS / Linux / Termux** (cần Node.js 18 trở lên) | `TakeYourStreamChatBridge.zip` | <https://github.com/kingcatuia/tysc/releases/latest/download/TakeYourStreamChatBridge.zip> |
-| Mã kiểm tra (checksum) của hai tệp | `SHA256SUMS.txt` | <https://github.com/kingcatuia/tysc/releases/latest/download/SHA256SUMS.txt> |
-| Mọi phiên bản và ghi chú phát hành | | <https://github.com/kingcatuia/tysc/releases> |
-| **Add-on Minecraft** | `.mcaddon` | **Không đăng trên GitHub Releases hay GitHub Actions.** Hãy xin ở kênh mà King Cat Uia chia sẻ. |
+Tải về
 
-Tên tệp không có số phiên bản: bản mới nhất luôn nằm sau các liên kết `latest` ở trên.
+Thứ cần tải| Tệp| Liên kết trực tiếp
+Bridge cho Android (khuyên dùng trên điện thoại, máy tính bảng)| "TakeYourStreamChatBridge.apk"| "https://github.com/kingcatuia/tysc/releases/latest/download/TakeYourStreamChatBridge.apk" (https://github.com/kingcatuia/tysc/releases/latest/download/TakeYourStreamChatBridge.apk)
+Bridge cho Windows / macOS / Linux / Termux (cần Node.js 18 trở lên)| "TakeYourStreamChatBridge.zip"| "https://github.com/kingcatuia/tysc/releases/latest/download/TakeYourStreamChatBridge.zip" (https://github.com/kingcatuia/tysc/releases/latest/download/TakeYourStreamChatBridge.zip)
+Mã kiểm tra (checksum) của hai tệp| "SHA256SUMS.txt"| "https://github.com/kingcatuia/tysc/releases/latest/download/SHA256SUMS.txt" (https://github.com/kingcatuia/tysc/releases/latest/download/SHA256SUMS.txt)
+Mọi phiên bản và ghi chú phát hành| | "https://github.com/kingcatuia/tysc/releases" (https://github.com/kingcatuia/tysc/releases)
+Add-on Minecraft| ".mcaddon"| Không đăng trên GitHub Releases hay GitHub Actions. Hãy xin ở kênh mà King Cat Uia chia sẻ.
 
-**Kiểm tra tệp đã tải** (không bắt buộc nhưng nên làm): so SHA-256 của tệp với `SHA256SUMS.txt` - Linux / macOS: `sha256sum -c SHA256SUMS.txt`; Windows: `certutil -hashfile TakeYourStreamChatBridge.zip SHA256`.
+Tên tệp không có số phiên bản: bản mới nhất luôn nằm sau các liên kết "latest" ở trên.
 
-**Về chữ ký của APK.** APK được ký bằng một *khóa phát triển công khai* nằm ngay trong kho mã nguồn này (SHA-256 của chứng chỉ: `CC:FE:47:CE:60:BF:E8:8B:F6:A9:1C:4E:B1:A6:28:29:3C:1C:43:13:DD:42:2E:92:82:96:5B:25:76:7E:9B:B5`). Khóa này giúp bản mới cài đè được lên bản cũ, nhưng **không phải bí mật**, nên chữ ký không chứng minh được ai đã build tệp: chỉ tải từ trang Releases của kho này. Ghi chú phát hành luôn nêu chứng chỉ nào đã ký APK. Android / Google Play Protect có thể cảnh báo "nhà phát triển không xác định" - điều đó bình thường với mọi ứng dụng cài ngoài Google Play. Chi tiết: [android/README.md](https://github.com/kingcatuia/tysc/blob/main/android/README.md) (tiếng Anh).
+Kiểm tra tệp đã tải (không bắt buộc nhưng nên làm): so SHA-256 của tệp với giá trị tương ứng trong "SHA256SUMS.txt".
+
+Linux / macOS (khi đã tải cả hai tệp và đặt chúng cùng thư mục):
+
+sha256sum -c SHA256SUMS.txt
+
+Windows PowerShell:
+
+(Get-FileHash .\TakeYourStreamChatBridge.apk -Algorithm SHA256).Hash
+(Get-FileHash .\TakeYourStreamChatBridge.zip -Algorithm SHA256).Hash
+
+Windows Command Prompt:
+
+certutil -hashfile TakeYourStreamChatBridge.apk SHA256
+certutil -hashfile TakeYourStreamChatBridge.zip SHA256
+
+Trên Windows, đối chiếu từng giá trị SHA-256 được in ra với dòng tương ứng trong "SHA256SUMS.txt".
+
+Về chữ ký của APK. APK được ký bằng một khóa phát triển công khai nằm ngay trong kho mã nguồn này (SHA-256 của chứng chỉ: "CC:FE:47:CE:60:BF:E8:8B:F6:A9:1C:4E:B1:A6:28:29:3C:1C:43:13:DD:42:2E:92:82:96:5B:25:76:7E:9B:B5"). Khóa này giúp bản mới cài đè được lên bản cũ, nhưng không phải bí mật, nên chữ ký không chứng minh được ai đã build tệp: chỉ tải từ trang Releases của kho này. Ghi chú phát hành luôn nêu chứng chỉ nào đã ký APK. Android / Google Play Protect có thể cảnh báo "nhà phát triển không xác định" - điều đó bình thường với ứng dụng cài ngoài Google Play. Chi tiết: "android/README.md" (https://github.com/kingcatuia/tysc/blob/main/android/README.md) (tiếng Anh).
 
 ---
 
 <a id="chon-bridge"></a>
-## Nên dùng bản Bridge nào?
 
-| Hoàn cảnh của bạn | Dùng |
-|---|---|
-| Minecraft chạy trên **điện thoại / máy tính bảng Android** (muốn cách đơn giản nhất) | **APK** - không cần Termux, không gõ lệnh, không cài Node.js |
-| Minecraft chạy trên **Windows**, hoặc bạn thích dùng máy tính | **ZIP** + Node.js 18+ |
-| Minecraft trên điện thoại nhưng Bridge chạy trên **máy tính cùng Wi-Fi** | ZIP trên máy tính, rồi `/connect ws://<địa chỉ máy tính>:19131` |
-| APK không chạy được trên điện thoại của bạn | **Termux** (phương án dự phòng bên dưới - vẫn được giữ và hỗ trợ) |
+Nên dùng bản Bridge nào?
+
+Hoàn cảnh của bạn| Dùng
+Minecraft chạy trên điện thoại / máy tính bảng Android (muốn cách đơn giản nhất)| APK - không cần Termux, không gõ lệnh, không cài Node.js
+Minecraft chạy trên Windows, hoặc bạn thích dùng máy tính| ZIP + Node.js 18+
+Minecraft trên điện thoại nhưng Bridge chạy trên máy tính cùng Wi-Fi| ZIP trên máy tính, rồi "/connect ws://<địa chỉ máy tính>:19131"
+APK không chạy được trên điện thoại của bạn| Termux (phương án dự phòng bên dưới - vẫn được giữ và hỗ trợ)
 
 ---
 
 <a id="android-apk"></a>
-## Bắt đầu nhanh - điện thoại Android (APK)
 
-**Cần:** Android 7.0 trở lên, điện thoại chip ARM (64-bit hoặc 32-bit), còn trống khoảng 100 MB. Ứng dụng đã có sẵn Node.js bên trong: **không cần Termux, không gõ lệnh terminal, không cài Node.js.**
+Bắt đầu nhanh - điện thoại Android (APK)
 
-1. **Tải** `TakeYourStreamChatBridge.apk` về điện thoại (liên kết ở trên).
-2. **Cài đặt**: mở tệp; nếu Android hỏi, cho phép trình duyệt / trình quản lý tệp *cài ứng dụng không rõ nguồn*, rồi bấm **Cài đặt**. Nếu Play Protect cảnh báo nhà phát triển không xác định, chọn *Vẫn cài đặt* (xem [Về chữ ký của APK](#tai-ve)).
-3. **Mở** *Take Your Stream Chat Bridge*. Trên Android 13+ hãy cho phép thông báo (Bridge chạy dưới dạng *dịch vụ nền* có thông báo để Android không tắt nó).
-4. Bấm **Khởi động Bridge**. Sau vài giây trạng thái hiện **Đang chạy** cùng hai cổng: WebSocket **19131** (cho Minecraft) và Dashboard **8787**.
-5. Bấm **Mở Dashboard** và cài các nền tảng ([Cấu hình Bridge](#cau-hinh)): nhập kênh, bật nền tảng, bấm **Kết nối**. Dùng ô tin nhắn thử để kiểm tra cả chuỗi mà không cần đang livestream.
-6. **Kết nối Minecraft:** thẻ *Kết nối Minecraft* hiển thị `/connect ws://127.0.0.1:19131` - bấm **Sao chép**, mở thế giới và dán vào khung chat ([chi tiết và yêu cầu](#ket-noi)).
-7. **Dừng** khi xong: mở ứng dụng và bấm **Dừng Bridge**.
+Cần: Android 7.0 trở lên, điện thoại chip ARM (64-bit hoặc 32-bit), còn trống khoảng 100 MB. Ứng dụng đã có sẵn Node.js bên trong: không cần Termux, không gõ lệnh terminal, không cài Node.js.
 
-**Các màn hình của ứng dụng**
+1. Tải "TakeYourStreamChatBridge.apk" về điện thoại (liên kết ở trên).
+2. Cài đặt: mở tệp; nếu Android hỏi, cho phép trình duyệt / trình quản lý tệp cài ứng dụng không rõ nguồn, rồi bấm Cài đặt. Nếu Play Protect cảnh báo nhà phát triển không xác định, chọn Vẫn cài đặt (xem "Về chữ ký của APK" (#tai-ve)).
+3. Mở Take Your Stream Chat Bridge. Trên Android 13+ nên cho phép thông báo để thông báo của dịch vụ Bridge có thể hiển thị trong ngăn thông báo. Nếu từ chối, dịch vụ foreground vẫn có thể chạy; Android sẽ không hiển thị thông báo đó trong ngăn thông báo, nhưng vẫn có thể hiển thị ứng dụng đang chạy trong Task Manager.
+4. Bấm Khởi động Bridge. Sau vài giây trạng thái hiện Đang chạy cùng hai cổng: WebSocket 19131 (cho Minecraft) và Dashboard 8787.
+5. Bấm Mở Dashboard và cài các nền tảng ("Cấu hình Bridge" (#cau-hinh)): nhập kênh, bật nền tảng, bấm Kết nối. Dùng ô tin nhắn thử để kiểm tra cả chuỗi mà không cần đang livestream.
+6. Kết nối Minecraft: thẻ Kết nối Minecraft hiển thị "/connect ws://127.0.0.1:19131" - bấm Sao chép, mở thế giới và dán vào khung chat ("chi tiết và yêu cầu" (#ket-noi)).
+7. Dừng khi xong: mở ứng dụng và bấm Dừng Bridge.
 
-| Màn hình | Nội dung |
-|---|---|
-| Chính | Khởi động / Dừng, trạng thái, các lệnh `/connect` có nút sao chép, tóm tắt các nền tảng với **Kết nối tất cả / Ngắt tất cả**, **Mở Dashboard** (ngay trong ứng dụng) và **Mở bằng trình duyệt**, cài đặt pin, nhật ký console, phiên bản, ghi công và **Giấy phép mã nguồn mở** |
-| Cài đặt | Ngôn ngữ (tiếng Việt / tiếng Anh), cổng WebSocket (mặc định 19131), cổng Dashboard (mặc định 8787), cho phép thiết bị khác mở Dashboard (LAN) kèm mã truy cập, *giữ CPU và Wi-Fi hoạt động* (bật mặc định), tệp cấu hình (**Xuất / Nhập / Đặt lại**). Thay đổi có hiệu lực ở lần khởi động Bridge kế tiếp; hãy dừng Bridge trước khi nhập hoặc đặt lại cấu hình. |
-| Dashboard | Dashboard web của Bridge trong WebView: nền tảng, bật / tắt, xem trước chat trực tiếp kèm ảnh emote, tin nhắn thử, nhật ký |
+Các màn hình của ứng dụng
 
-**Nên biết**
+Màn hình| Nội dung
+Chính| Khởi động / Dừng, trạng thái, các lệnh "/connect" có nút sao chép, tóm tắt các nền tảng với Kết nối tất cả / Ngắt tất cả, Mở Dashboard (ngay trong ứng dụng) và Mở bằng trình duyệt, cài đặt pin, nhật ký console, phiên bản, ghi công và Giấy phép mã nguồn mở
+Cài đặt| Ngôn ngữ (tiếng Việt / tiếng Anh), cổng WebSocket (mặc định 19131), cổng Dashboard (mặc định 8787), cho phép thiết bị khác mở Dashboard (LAN) kèm mã truy cập, giữ CPU và Wi-Fi hoạt động (bật mặc định), tệp cấu hình (Xuất / Nhập / Đặt lại). Thay đổi có hiệu lực ở lần khởi động Bridge kế tiếp; hãy dừng Bridge trước khi nhập hoặc đặt lại cấu hình.
+Dashboard| Dashboard web của Bridge trong WebView: nền tảng, bật / tắt, xem trước chat trực tiếp kèm ảnh emote, tin nhắn thử, nhật ký
 
-* Kênh và tùy chọn nền tảng được lưu trong bộ nhớ riêng của ứng dụng (tệp cấu hình) và còn nguyên sau khi khởi động lại. Trong ứng dụng, tùy chọn *Tự kết nối các nền tảng đã bật khi Bridge khởi động* được bật từ lần chạy đầu (đổi trong phần cài đặt của Dashboard), nên các nền tảng đã bật và có kênh sẽ tự kết nối mỗi lần bạn bấm **Khởi động Bridge**. Hãy **Xuất** cấu hình trước khi gỡ ứng dụng.
-* Nếu điện thoại dừng Bridge khi tắt màn hình, bấm **Cài đặt pin** và cho phép ứng dụng dùng pin không hạn chế. Nếu Android tắt tiến trình của Bridge, nó tự khởi động lại (tối đa 3 lần trong 2 phút, sau đó báo lỗi và dừng - xem nhật ký console).
+Nên biết
+
+* Kênh và tùy chọn nền tảng được lưu trong bộ nhớ riêng của ứng dụng (tệp cấu hình) và còn nguyên sau khi khởi động lại. Trong ứng dụng, tùy chọn Tự kết nối các nền tảng đã bật khi Bridge khởi động được bật từ lần chạy đầu (đổi trong phần cài đặt của Dashboard), nên các nền tảng đã bật và có kênh sẽ tự kết nối mỗi lần bạn bấm Khởi động Bridge. Hãy Xuất cấu hình trước khi gỡ ứng dụng.
+* Nếu điện thoại dừng Bridge khi tắt màn hình, bấm Cài đặt pin và cho phép ứng dụng dùng pin không hạn chế. Nếu Android tắt tiến trình của Bridge, nó tự khởi động lại (tối đa 3 lần trong 2 phút, sau đó báo lỗi và dừng - xem nhật ký console).
 * Minecraft và Bridge trên cùng một điện thoại yếu sẽ tranh nhau bộ nhớ. Bridge chỉ cần vài chục MB; hãy tắt bớt ứng dụng khác nếu Android cứ dừng nó.
 * Để cập nhật, cài APK mới đè lên bản cũ (cùng khóa ký). Cài đặt được giữ nguyên.
-* Nếu ứng dụng báo không nạp được Node.js tích hợp trên máy bạn, hãy dùng [Termux](#termux).
+* Nếu ứng dụng báo không nạp được Node.js tích hợp trên máy bạn, hãy dùng "Termux" (#termux).
 
 ---
 
 <a id="pc"></a>
-## Bắt đầu nhanh - Windows, macOS, Linux
 
-**Cần:** [Node.js](https://nodejs.org) **18 trở lên** (bản LTS là đủ). Node.js **không** nằm trong ZIP; thư viện duy nhất cần dùng (`ws`) thì có sẵn.
+Bắt đầu nhanh - Windows, macOS, Linux
 
-1. Tải `TakeYourStreamChatBridge.zip` (liên kết ở trên) và giải nén vào bất kỳ đâu.
+Cần: "Node.js" (https://nodejs.org) 18 trở lên (bản LTS là đủ). Node.js không nằm trong ZIP; thư viện duy nhất cần dùng ("ws") thì có sẵn.
+
+1. Tải "TakeYourStreamChatBridge.zip" (liên kết ở trên) và giải nén vào bất kỳ đâu.
 2. Chạy:
-   * **Windows:** bấm đúp `start.bat`.
-   * **Linux / macOS:** chạy `./start.sh` trong terminal (nếu cần, chạy `chmod +x start.sh` một lần).
-3. Trình khởi chạy kiểm tra Node.js, bật Bridge, in các địa chỉ và mở Dashboard (<http://127.0.0.1:8787>) trong trình duyệt.
-4. Trong Dashboard nhập kênh, bật nền tảng, bấm **Kết nối** ([Cấu hình Bridge](#cau-hinh)).
+   * Windows: bấm đúp "start.bat".
+   * Linux / macOS: chạy "./start.sh" trong terminal (nếu cần, chạy "chmod +x start.sh" một lần).
+3. Trình khởi chạy kiểm tra Node.js, bật Bridge, in các địa chỉ và mở Dashboard ("http://127.0.0.1:8787" (http://127.0.0.1:8787)) trong trình duyệt.
+4. Trong Dashboard nhập kênh, bật nền tảng, bấm Kết nối ("Cấu hình Bridge" (#cau-hinh)).
+5. Trong Minecraft: "/connect ws://127.0.0.1:19131" ("chi tiết" (#ket-noi)).
+6. Dừng bằng "Ctrl+C" trong cửa sổ (hoặc đóng cửa sổ).
+
+Trên máy tính, các nền tảng không tự kết nối cho tới khi bạn bấm Kết nối (hoặc bật Tự kết nối các nền tảng đã bật khi Bridge khởi động trong cài đặt Dashboard).
+
+---
+
+<a id="termux"></a>
+
+Termux (phương án dự phòng trên Android)
+
+Dùng cách này nếu APK không chạy được trên điện thoại của bạn. Đây vẫn là Bridge đó, nhưng khởi động từ terminal.
+
+1. Cài Termux (từ F-Droid hoặc trang GitHub Releases của Termux) và mở nó.
+2. Cài Node.js và unzip: "pkg update && pkg install nodejs-lts unzip"
+3. Cho Termux truy cập bộ nhớ (chạy một lần rồi cấp quyền): "termux-setup-storage"
+4. Giải nén và chạy:
+   cd ~
+unzip ~/storage/downloads/TakeYourStreamChatBridge.zip
+cd TakeYourStreamChatBridge
+sh start-termux.sh
+   ("start-termux.sh" kiểm tra Node.js 18+, giữ điện thoại không ngủ nếu có ứng dụng Termux:API, và bật Bridge với "--open".)
+5. Mở "http://127.0.0.1:8787" (http://127.0.0.1:8787) trong trình duyệt của điện thoại và làm tiếp như phần bắt đầu nhanh. Trong Minecraft: "/connect ws://127.0.0.1:19131".
+
+Cách Termux không bị thay đổi bởi phần việc APK và vẫn được hỗ trợ.
+
+---
+
+<a id="ket-noi"></a>
+
+Kết nối Minecraft với Bridge
+
+Yêu cầu của lệnh "/connect" của Minecraft (đây là tính năng của Bedrock, không phải của dự án này):
+
+* Thế giới phải cho phép lệnh: bật cheat / quyền operator.
+* Trong cài đặt Minecraft, vào Settings → General → WebSockets:
+  * Enable WebSockets: ON.
+  * Require Encrypted WebSockets: OFF (Bridge dùng "ws://" thường).
+* Không chạy được từ command block.
+
+Minecraft chạy ...| Lệnh
+trên cùng thiết bị với Bridge| "/connect ws://127.0.0.1:19131"
+trên thiết bị khác cùng Wi-Fi / mạng| "/connect ws://<địa chỉ thiết bị chạy Bridge>:19131" - ứng dụng (nút Sao chép lệnh LAN) và console / Dashboard của Bridge hiển thị địa chỉ này
+
+* Kết nối chỉ kéo dài một phiên thế giới: sau khi thoát thế giới, hãy chạy "/connect" lại. "/closewebsocket" để ngắt kết nối.
+* Cổng WebSocket của Bridge nhận thiết bị trong mạng nội bộ và không có mật khẩu: chỉ dùng trên mạng bạn tin cậy. (Dashboard thì khác: chỉ mở cho chính thiết bị đó, trừ khi bạn bật truy cập LAN - khi ấy cần mã truy cập.)
+* Trên Windows, nếu "127.0.0.1" không được, hãy thử địa chỉ LAN của máy tính mà Bridge in ra. (Chưa kiểm chứng.)
+* Không hỗ trợ: Bedrock Dedicated Server. Realms, iOS và console chưa được kiểm chứng.
+
+Khi kết nối xong, console / ứng dụng của Bridge hiện Minecraft: đã kết nối, và trong game "/tysc:status" cho biết trạng thái liên kết.
+
+---
+
+<a id="addon"></a>
+
+Add-on Minecraft
+
+Take Your Stream Chat Link: Bedrock Edition là một Behavior Pack + Resource Pack (Script API). Cần Minecraft Bedrock 1.21.110 trở lên (add-on khai báo "@minecraft/server" 2.1.0 và "@minecraft/server-ui" 2.0.0, hai module này lần đầu xuất hiện ở phiên bản đó - lấy từ ghi chú phát hành API, chưa quan sát trong game).
+
+Lấy ở đâu. Add-on (".mcaddon") không được phân phối qua GitHub Releases hay GitHub Actions và không nằm trong kho này. Hãy lấy ở kênh mà King Cat Uia chia sẻ.
+
+Cài đặt. Mở tệp ".mcaddon" bằng Minecraft (nó nhập cả hai pack). Trong cài đặt thế giới, bật cả Behavior Pack và Resource Pack tên Take Your Stream Chat. Đây là tên hiển thị hiện tại của hai pack trong game. Add-on chỉ dùng các module script ổn định, nên không cần bật thử nghiệm Beta APIs (chưa kiểm chứng trong game). Sau đó vào thế giới, chạy "/connect" như trên rồi "/tysc:menu".
+
+Lần đầu. Lần đầu mở menu bạn chọn ngôn ngữ (tiếng Việt / tiếng Anh); lựa chọn là theo từng người chơi và đổi được bất cứ lúc nào ("/tysc:lang vi" hoặc "/tysc:lang en", hoặc trong menu).
+
+---
+
+<a id="cau-hinh"></a>
+
+Cấu hình Bridge
+
+Trong Dashboard
+
+* Nền tảng - mỗi nền tảng Twitch, YouTube, Kick, TikTok một thẻ: công tắc bật / tắt, ô nhập kênh, Kết nối / Ngắt và trạng thái (chưa kết nối, đang kết nối, đã kết nối, ngoại tuyến, lỗi). Bật tất cả / Dừng tất cả tác động lên mọi nền tảng đang bật.
+
+* Nhập kênh (đường dẫn và dấu "@" sẽ được tự làm sạch):
+  
+  Nền tảng| Bạn có thể nhập
+  Twitch| "tên", "#tên", "@tên" hoặc "twitch.tv/tên"
+  YouTube| "@handle", liên kết hoặc id kênh, liên kết xem / live / "youtu.be", hoặc id video 11 ký tự (luồng phải đang phát trực tiếp)
+  Kick| "tên" hoặc "kick.com/tên" (nếu lớp bảo vệ của Kick chặn việc tra cứu, thẻ sẽ có ô chatroom id)
+  TikTok| "@tên" hoặc "tiktok.com/@tên" (người dùng phải đang live)
+
+* TikTok có thêm hai công tắc - gift và follow - đều tắt mặc định.
+
+* Tin nhắn thử - gửi một bình luận thử qua cả chuỗi (Dashboard -> Bridge -> Minecraft), để bạn kiểm tra mọi thứ mà không cần livestream.
+
+* Xem trước chat trực tiếp có ảnh emote thật (emote Twitch, 7TV, Kick, TikTok, emoji YouTube), nhật ký, nút đổi ngôn ngữ.
+
+* Cài đặt - tự kết nối các nền tảng đã bật khi khởi động, cho add-on điều khiển Bridge (kênh bảng điểm, thử nghiệm), độ dài tin nhắn tối đa (mặc định 200 ký tự), giới hạn tốc độ (mặc định 6 tin nhắn mỗi giây).
+
+Mặc định Twitch được bật nhưng chưa có kênh, các nền tảng còn lại tắt; Bridge không bao giờ tự vào kênh của ai.
+
+Tệp cấu hình
+
+Cài đặt nền tảng được lưu trong "tysc-bridge.config.json" (máy tính / Termux: cạnh nơi bạn chạy Bridge, hoặc tệp chỉ định bằng "--config"; ứng dụng Android: bộ nhớ riêng - dùng Xuất / Nhập trong Cài đặt). Đó là JSON thuần với các khóa "lang", "minecraft" ("port", "host", "maxChars", "maxPerSecond", "controlPoll"), "web" ("port", "lan", "token"), "autostart" và "platforms" ("twitch", "youtube", "kick", "tiktok"; mỗi nền tảng có "enabled", "channel"; Kick có "chatroomId"; TikTok có "gifts", "follows"). Giá trị không hợp lệ sẽ được thay bằng mặc định.
+
+Tùy chọn dòng lệnh (máy tính và Termux)
+
+"node src/index.js [tùy chọn]" - các trình khởi chạy chuyển tiếp tùy chọn của bạn, ví dụ "start.sh --lan --token matkhau".
+
+Tùy chọn| Ý nghĩa
+"--port <n>"| Cổng WebSocket cho "/connect" (mặc định 19131)
+"--web-port <n>"| Cổng Dashboard (mặc định 8787)
+"--lan"| Cho thiết bị khác mở Dashboard (cần mã truy cập)
+"--token <chữ>"| Mã truy cập cho "--lan" (tự tạo nếu để trống)
+"--config <tệp>"| Tệp cấu hình (mặc định "./tysc-bridge.config.json")
+"--lang vi|en"| Ngôn ngữ của console và của các câu trả lời của Bridge trong game
+"--no-autostart"| Không tự kết nối các nền tảng khi khởi động
+"--open"| Mở Dashboard trong trình duyệt khi Bridge chạy (các trình khởi chạy đã truyền sẵn)
+"--demo"| Gửi tin nhắn demo được ghi nhãn rõ ràng (để thử kết nối mà không cần livestream)
+"--verbose"| Ghi thêm nội dung chat và chi tiết giao thức
+"--version", "--help"| Phiên bản / trợ giúp
+
+Truy cập LAN và mã truy cập
+
+Dashboard chỉ lắng nghe "127.0.0.1" (chính thiết bị đó). Với "--lan" - hoặc công tắc LAN trong Cài đặt của ứng dụng - thiết bị khác mở được tại "http://<địa chỉ thiết bị>:8787/?token=<mã>"; lúc đó luôn cần mã truy cập. Trong ứng dụng bạn cũng có thể đặt mã mà không bật LAN: mã giúp chặn các ứng dụng khác trên cùng điện thoại vào Dashboard.
+
+---
+
+<a id="trong-game"></a>
+
+Dùng trong game
+
+Mở menu bằng "/tysc:menu" (hoặc dùng vật phẩm Điều khiển Stream: "/tysc:remote"). Mọi thứ dùng biểu mẫu cảm ứng. Menu chính gồm: Trạng thái chat, Cài đặt nền tảng, Hiển thị, Bộ lọc, Lịch sử, Ngôn ngữ và Giới thiệu / Ghi công. Qua các menu này bạn có thể:
+
+* xem trạng thái liên kết và từng nền tảng, kết nối / ngắt tất cả nền tảng, gửi tin nhắn thử, xóa các bình luận;
+* bật / tắt từng nền tảng, đặt kênh và (TikTok) công tắc gift, follow;
+* chọn bình luận 3D, HUD hoặc cả hai; vị trí (trước mặt hoặc xung quanh), thời gian tồn tại, thời gian rơi, số bình luận tối đa, tỉ lệ xuất hiện, độ rộng dòng và số dòng, cùng cấu hình hiệu năng cho máy yếu;
+* lọc: danh sách từ khóa (kèm danh sách mặc định tùy chọn lấy từ mod gốc), luật biểu thức chính quy (có kiểm tra an toàn), người bị chặn, lọc theo vai trò từng nền tảng, tắt tiếng từng nền tảng, và âm báo (bản có sẵn, âm lượng);
+* xem lịch sử theo trang: ghim, phát lại trong thế giới, chặn người dùng, xóa;
+* đổi ngôn ngữ (tiếng Việt / tiếng Anh) và xem phần ghi công.
+
+Với một bình luận: đánh vào nó để xóa (nếu click to remove đang bật), hoặc tương tác với nó (hay chĩa Điều khiển Stream vào nó) để mở menu bình luận: ghim / bỏ ghim (bình luận ghim không biến mất; tối đa 5), xóa, chặn người dùng, phát lại, tắt tiếng nền tảng.
+
+Lệnh (ai cũng dùng được; riêng "/connect" cần cheat):
+
+Lệnh| Tác dụng
+"/tysc:menu"| mở menu chính
+"/tysc:remote"| nhận vật phẩm Điều khiển Stream
+"/tysc:start", "/tysc:stop"| kết nối / ngắt các nền tảng qua Bridge
+"/tysc:status"| trạng thái liên kết và nền tảng
+"/tysc:test <chữ>"| gửi một bình luận thử
+"/tysc:clear"| xóa mọi bình luận đang nổi
+"/tysc:lang <en|vi>"| đổi ngôn ngữ của bạn
+"/tysc:banword <add|remove|list> [từ]"| quản lý bộ lọc từ khóa
+"/tysc:blockuser <add|remove|list> [tên]"| quản lý người bị chặn
+"/tysc:help"| liệt kê các lệnh
+
+Lệnh trong chat gõ vào khung chat Minecraft khi đã kết nối (chúng đến Bridge qua WebSocket; Bridge trả lời trong game): "!tysc start", "!tysc stop", "!tysc status", "!tysc test <chữ>", "!tysc <twitch|youtube|kick|tiktok> <kênh>", "!tysc enable <nền tảng> on|off" (tiền tố "!stream" cũng dùng được). Add-on cũng có thể điều khiển Bridge qua kênh bảng điểm (thử nghiệm). Cả hai đều là tùy chọn: Dashboard luôn dùng được.
+
+Nội dung stream (tên, tin nhắn) không bao giờ bị dịch; chỉ giao diện được dịch (tiếng Việt và tiếng Anh).
+
+---
+
+<a id="doi-chieu"></a>
+
+Đối chiếu tính năng với mod Java
+
+Comối** ([Cấu hình Bridge](#cau-hinh)).
 5. Trong Minecraft: `/connect ws://127.0.0.1:19131` ([chi tiết](#ket-noi)).
 6. Dừng bằng `Ctrl+C` trong cửa sổ (hoặc đóng cửa sổ).
 
